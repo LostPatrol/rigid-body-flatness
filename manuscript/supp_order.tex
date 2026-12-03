@@ -1,0 +1,45 @@
+\section{Higher-order coefficient identities for the sharp order bound}
+\label{supp:sharp}
+Consider the hypothetical chart of inverse order at most four in
+Section~6.1.
+The state and input determine $D^2p$ and $D^2R$, so the independent highest
+output derivative in the second derivative of each configuration component
+forces $p$ and $R$ to be functions of $(t,y,Dy,D^2y)$ only.
+Fix the lower jets $(t,y,Dy,D^2y)$. Let $W$ be a constant direction in
+the four coordinates $D^2y$, also denoting differentiation in that
+direction, and define $d=(R^TWR)^\vee$, $x=R^T Wp$.
+The horizontal body force equation, using $a^TC=0$, is
+\[
+ P_a R^T(D^2p-g_0)=M_c\big(D\omega+f_E(\omega)\big).
+\]
+The higher output derivatives $D^3y,D^4y$ are independent on the open
+inverse domain. When $D^4y$ is varied by $\gamma W$, the coefficient of
+$\gamma$ in $D^2p$ is $Wp$, and that in $D\omega$ is $d$; $\omega$ itself
+is independent of $D^4y$. This gives $P_a x=M_cd$, or $x=M_cd+\xi a$.
+When $D^3y$ is varied by $\gamma W$ at fixed $D^4y$, the coefficient of
+$\gamma^2$ in $D^2p$ is $W^2p$. In the angular equation,
+$\omega=(R^TDR)^\vee$ changes by $\gamma d$. The coefficient of
+$\gamma^2$ in $D\omega$ is $Wd$ (differentiate the coefficient $d$ in
+$\omega$ with respect to $D^2y$ in the direction $W$); that in
+$f_E(\omega)$ is $f_E(d)$ by quadratic homogeneity. Since $R$ is fixed
+when these higher jets vary, comparison gives
+\[
+ P_a R^T W^2p=M_c(Wd+f_E(d)).
+\]
+Differentiating $x=R^TWp$ along $W$ gives
+$Wx=R^TW^2p-d\times x$. Applying $P_a$ and differentiating
+$P_a x=M_c d$ yield
+\[
+ P_a(d\times x)=M_cf_E(d),\qquad
+ (P_a d)^T\mathcal Q(d)=0.
+\]
+The last equality uses $x=M_cd+\xi a$ and
+$(P_ad)^T(d\times a)=0$. This is the nonlinear coefficient obstruction
+used in Section~6.1.
+
+The rank-two axis minor in Section~6.1 persists on a smaller open output
+domain. The image of $W\mapsto d$ is a linear subspace of dimension at least
+two contained in the union of finitely many fixed planes, hence is one of
+those planes. Two independent directions continue to span the same plane
+on a connected neighborhood. Restricting the attitude map to their
+parameter slice gives the surface used in the Maurer--Cartan argument.

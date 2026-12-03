@@ -1,0 +1,132 @@
+% Sharp unrestricted inverse orders and flat perturbations of singular histories.
+\section{Optimal inverse orders}
+\label{sec:inverse-order}
+\subsection{Sharpness at prescribed nonzero thrust}
+The charts in Section~\ref{sec:planar-chart} give the upper bounds
+in \eqref{eq:order-class}. Equation~\eqref{eq:qvar-parallel} gives
+the matching parallel-thrust lower bound. For the planar family,
+fix any $\mu_*\ne0$ and take a constant attitude, $\omega=\tau=0$
+and $\mu=\mu_*$. Translation follows \eqref{eq:plant} and may
+accelerate. We show that every chart at this reference requires output
+derivatives of order at least five. The obstruction is geometric:
+an inverse of order at most four would force a two-dimensional attitude surface
+to have a fixed body tangent plane, contradicting the Maurer--Cartan
+identity.
+
+Suppose a chart with inverse order at most four exists. The configuration
+$(p,R)$ then has order at most two on its open output domain.
+Indeed, if a configuration component depends effectively on
+$D^j y$, its second derivative has that partial derivative as
+coefficient of the independent $D^{j+2}y$. The state and inputs
+recover $D^2(p,R)$ algebraically by \eqref{eq:plant}--\eqref{eq:angular}.
+Along the reference $T$ is constant and $L=0$. With $P_b=I-bb^T$,
+$z_h=P_b(\delta p-T\eta)$ obeys
+\[
+D^2z_h=\mu_*\delta b .
+\]
+The right side has order at most two in $\delta y$. Comparison of
+the highest derivatives on an interval gives $z_h=L_0(t)\delta y$.
+Independent initial translations at fixed attitude make $L_0$ of
+rank two in $b^\perp$. Comparing the coefficients of $D^2\delta y$ shows that
+$\partial b/\partial D^2y=L_0/\mu_*$ has rank two. A nonzero minor
+persists on an open set of free jets.
+
+On that set fix a constant direction $W$ in the four coordinates
+$D^2y$, and use $W$ also to denote differentiation in that direction.
+Put $d=(R^TWR)^\vee$, $x=R^TWp$, where
+$(\widehat d)^\vee=d$. Project the force equation onto $a^\perp$
+in body coordinates. Comparing the coefficient of $D^4y$ along
+$W$ gives $x=M_cd+\xi a$ for a scalar $\xi$. Comparing the square
+of the $D^3y$ change in the same direction gives
+\[
+P_a R^TW^2p=M_c\big(Wd+f_E(d)\big).
+\]
+The coefficient calculation is given in Supplementary Section~S4.
+Differentiating the first identity along $W$ therefore gives
+$P_a(d\times x)=M_cf_E(d)$.
+Taking the scalar product with $P_a d$ yields
+\begin{align*}
+0&=(P_a d)^T\mathcal Q(d)\\
+ &=\beta d_1\big[\delta d_1d_3+\epsilon(d_1^2-d_3^2)\big].
+\end{align*}
+This cubic is nonzero since $\beta\ne0$ and $\delta>0$. Its zero
+set is a finite union of fixed body planes (the binary quadratic
+has discriminant $\delta^2+4\epsilon^2$). The image of the map
+$W\mapsto d$ has dimension at least two by the axis minor. A real linear space
+cannot be covered by finitely many proper subspaces, so the image
+is a two-plane and equals one of those fixed planes. Choose two fixed
+directions in $D^2y$ with independent body tangent vectors at the
+reference. They remain independent on a
+smaller connected open set; their span varies continuously among
+the finitely many fixed planes and is therefore constant.
+
+Fix the lower output jets and vary $D^2y$ along these two directions.
+The resulting local attitude surface has body tangent plane normal
+to a fixed $n$. The form $n^T\vartheta$,
+$\vartheta=(R^T\mathrm dR)^\vee$, pulls back to zero there.
+Its exterior derivative on two independent tangents is
+$-n^T(\vartheta(U)\times\vartheta(V))\ne0$ by the Maurer--Cartan
+identity, a contradiction. The same lower bound holds along
+constant-attitude motions with time-varying thrust whenever
+$\mu(t_0)\ne0$. If $\rank S_J=2$, $a\in\operatorname{im}S_J$, and
+$M_c=\beta\widehat a$ with $\beta\ne0$, the reconstruction in
+Section~\ref{sec:planar-chart} then gives $q_{\min}=5$ at every
+such jet, regardless of the thrust sign.
+
+\subsection{Flat jets near a formal rank loss}
+\label{sec:local-orders}
+We perturb the thrust-axis direction only at high Taylor orders. This
+restores full axis rank while preserving a long prefix of the original
+variational obstruction, producing flat jets with increasingly large
+minimum inverse order.
+
+Take any motion jet $j_*$ with a nonzero affine certificate in
+\eqref{eq:invariant}. Choose local slopes $f_i=b_i/b_3$ in an
+inertial frame with $b_3(t_0)\ne0$. Keep the local angle $\phi$
+and thrust history fixed, and for $N\ge2$ set
+\begin{equation}\label{eq:perturb}
+\widetilde f_1=f_1+\varepsilon_N s^{N+2},\qquad
+\widetilde f_2=f_2+\varepsilon_N s^{N+5}.
+\end{equation}
+Use the axis section to reconstruct $\widetilde R$, obtain torque
+from \eqref{eq:angular} and solve translation from the original
+initial position and velocity. The attitude matches through degree
+$N+1$ and the torque through $N-1$. Thus state, thrust, and any
+prescribed finite input prefix can be held at the reference time.
+
+Form the Taylor coefficient matrix with columns $1$, $s$,
+$\widetilde f_1$, $s\widetilde f_1$, $\widetilde f_2$ and
+$s\widetilde f_2$.
+Its minor on degrees $0,1,N+2,N+3,N+5,N+6$ is a polynomial in
+$\varepsilon_N$ with leading term $\varepsilon_N^4$. The four added
+monomials occupy distinct rows and columns. There are therefore
+arbitrarily small nonzero choices that give rank six. The axis normalization is a
+unit series, so no affine vector annihilates the axis. The identity
+in Section~\ref{sec:parallel} gives $K\le N+6$ and the local-chart
+construction of Section~\ref{sec:axis} makes the perturbed jet flat.
+For the original certificate, $h_\mu$ matches through $N+1$ and
+$h_\eta$ through $N-1$, since $L,K_v$ use at most two attitude
+derivatives and the retained thrust. Hence
+$\ker\mathcal V_{N+2}\ne0$ and $q_{\min}\ge N+3$.
+
+Every open cylinder about $j_*$ therefore contains flat jets with
+arbitrarily large minimum inverse order and the same thrust at the
+reference time, including zero. Applying this to the analytic witnesses
+of Theorem~\ref{thm:positive} proves the unbounded case of
+\eqref{eq:order-class}. In the parallel model this neighborhood
+property characterizes intrinsic singularity. Every singular jet
+has the certificate by Theorem~\ref{thm:parallel}, whereas the
+domain of any fixed flat chart gives a neighborhood with a finite
+upper bound on the minimum inverse order.
+
+For smooth convergence, fix a compact interval within an attitude patch
+of a smooth reference motion.
+For each $N$ choose
+$\varepsilon_N$ outside the finite root set above so that the
+$C^N$ norms of both added monomials, including their coefficients,
+are below $2^{-N}$. This gives convergence in every fixed
+$C^l$ norm. Smooth attitude reconstruction, two differentiations
+for torque, and integration of translation with the same initial
+state give $C^\infty$ convergence of the state and rotor histories
+on the interval. Strict actuator margins persist for sufficiently large $N$.
+An analytic axis section gives analytic approximants for analytic references.

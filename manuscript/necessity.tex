@@ -1,0 +1,220 @@
+% Constrained-action mechanisms for the necessity of the design conditions.
+\subsection{Construction of intrinsically singular motions}\label{sec:necessity}
+We prove necessity in Theorem~\ref{thm:positive} by constructing a
+solution of \eqref{eq:EL} with prescribed $\mu_*>0$ whenever
+$C\ne0$ and \eqref{eq:exception} fails. The tangent velocity Hessian
+separates regular constrained dynamics from two degenerate cases.
+In each case, suitable initial data set the thrust multiplier to the
+prescribed value.
+
+\paragraph*{Constraint geometry and physical inertia.}
+Let $M=M_c$, $P=P_a$ and $H_a=\widehat a$, also restricted to
+$a^\perp$. Write $w=u+za$ with $u\perp a$ and
+$M=\bigl[\begin{smallmatrix}A_c&c\\0&0\end{smallmatrix}\bigr]$.
+Then
+\begin{align}
+Mf_E(w)&=P\mathcal Q(w)+zH_a Mw,\nonumber\\
+a^T\mathcal Q(w)&=-a^T(w\times Mw).
+\label{eq:quadproj}
+\end{align}
+Each component of $f_E$ is harmonic. For the Frobenius norm of
+stacked symmetric quadratic coefficient matrices, the physical
+inertia condition gives
+\begin{equation}\label{eq:normbound}
+ \|Mf_E\|_{\rm quad}^2=\tfrac12\sum_i k_i^2\|Me_i\|^2\le\tfrac12\|M\|_F^2.
+\end{equation}
+Here $k_i=(J_k-J_j)/J_i$ in a principal basis with cyclic indices;
+$|k_i|<1$ when $S_J\succ0$. Supplementary Section~S2 specifies
+the norm convention and its use in Case~I.
+
+For a unit $n\perp a$, set $t_n=H_a n$,
+$\mathcal H_v=\nabla_w^2(v^T\mathcal Q(w))$ and
+$K_n=[n,a]^T\mathcal H_n[n,a]$.
+At $s=0$, choose $R=I$, $\omega=xn+yt_n+za$,
+$\lambda_0=n$ and $\lambda_1=hn+lt_n-ya$. The constraint and
+its first derivative hold; its second derivative fixes
+\begin{equation}\label{eq:consacc}
+ t_n^TD\omega(0)=2xl-xz-2yh.
+\end{equation}
+When $K_n$ is invertible, the tangent equations of \eqref{eq:EL}
+define an analytic second-order ODE on the moving constraint
+surface, and the normal equation recovers $\mu$. A positive
+value at the reference time stays positive on a short interval.
+
+\subsubsection{Case I: A nonsingular tangent Hessian}\label{sec:nondeg}
+Define $D_s=A_c+A_c^T-\operatorname{tr}(A_c)I_2$ and
+$\mathcal L n=D_sn+a(c^Tn)$. For nonsingular $K_n$, choose the
+unique $\nu$ satisfying $\nu^Tt_n=1$ and
+$\nu^T\mathcal H_n[n,a]=0$. At fixed $w$, the multiplier is
+affine in $h,l$, so either nonzero coefficient permits any
+prescribed $\mu_*$. If both coefficients vanish for every $w$
+and every nonsingular direction, the calculation in Supplementary
+Section~S2 gives
+\begin{equation}\label{eq:nondegId}
+ \mathcal H_n\nu=0,\quad \nu\times\mathcal L n=0,\quad
+ \mathcal H_{t_n}\nu=-\nu\times\mathcal L t_n.
+\end{equation}
+The nonsingular directions are open and dense on the horizontal
+unit circle because $\det K_n$ is analytic and nonzero somewhere.
+
+
+\paragraph*{Case I(a). $D_s\ne0$.}
+Put $\ell=D_s^{-1}c$. The identities \eqref{eq:nondegId} force
+the horizontal components of $\mathcal Q$ to vanish on
+$z=\ell^Tu$. Polynomial division and harmonicity then determine
+$Mf_E$; its squared quadratic coefficient norm is
+$\tfrac12\|A_c+D_s\|_F^2+\tfrac52\|c\|^2$.
+Since $\|A_c+D_s\|_F^2=\|A_c\|_F^2+2\|D_s\|_F^2$, this
+contradicts \eqref{eq:normbound}. The full calculation is in
+Supplementary Section~S2. Thus at least one multiplier coefficient
+is nonzero, giving the required singular motion.
+
+\paragraph*{Case I(b). $D_s=0$.}
+If $c\ne0$, \eqref{eq:nondegId} forces $\nu$ parallel to $a$
+at a generic nonsingular direction with $c^Tn\ne0$, contradicting
+$\nu^Tt_n=1$. Hence $c=0$ and $M=\alpha P+\beta H_a\ne0$.
+For $u=P\nu\ne0$, the common-kernel condition in
+\eqref{eq:nondegId} reduces to
+\begin{equation}\label{eq:kernelphys}
+ PJ^{-1}\widehat\nu S_J=-H_a u\,a^T.
+\end{equation}
+When $S_J\succ0$, this identity forces a principal moment to
+equal the sum of the other two, a contradiction. When
+$\rank S_J=2$, it forces $a\perp\ker S_J$, leaving the planar
+inertia in \eqref{eq:exception}. The reduction and eigenvalue
+argument are given in Supplementary Section~S2.
+
+This remaining family shows how the multiplier selects the sign
+condition in the theorem. Take constant inertial $\lambda$,
+$n=(n_x,n_y,0)^T$ at the reference time, $n_x^2+n_y^2=1$, and
+$w=va$, $v\ne0$. Eliminating the two tangent accelerations gives
+\begin{equation}\label{eq:alphabetaMu}
+ \mu(0)=\delta v^2(\beta-\alpha n_y/n_x).
+\end{equation}
+If $\alpha\ne0$, choose $n_y/n_x$ to make the multiplier positive;
+this also gives a nonsingular tangent Hessian. Scaling $v$ sets
+$\mu_*$. If $\alpha=0$, $\beta\ne0$, choose $n=e_1$ and
+$w=(u,0,v)^T$. The tangent Hessian is nonsingular and the normal
+equation gives
+\begin{equation}\label{eq:muquad}
+ \mu(0)=\beta(u,v)\mathcal M(u,v)^T.
+\end{equation}
+For $\beta>0$, take $u=0$, $v\ne0$; for $\beta<0$ with a negative
+direction of $\mathcal M$, take that direction. Scaling $(u,v)$
+sets $\mu_*$. The only remaining parameters satisfy
+\eqref{eq:exception}.
+
+\subsubsection{Case II: $\det K_n\equiv0$ and $\mathcal Q(a)=0$}
+Degeneracy makes the mixed tangent entry vanish, so
+\[
+ P\mathcal Q(w)=\mathcal Q_\perp(u)+kzH_a u
+\]
+for a scalar $k$. If $k\ne0$, take constant inertial $\lambda$
+with $n_\lambda\perp a$ and $\omega=z(s)a$. The tangent equations
+hold and the multiplier is $\mu=-kDz$. A suitable slope of $z$
+therefore gives $\mu_*$.
+
+If $k=0$, differentiating \eqref{eq:quadproj} along $a$ gives
+\begin{equation}\label{eq:intertwine}
+ M D_wf_E(a)(I+aa^T)^{-1}=H_a M.
+\end{equation}
+A nonzero $M$ has rank two, and
+$L_0=D_wf_E(a)(I+aa^T)^{-1}$ has eigenvalues $\pm i$.
+The bound
+\[
+ \|L_0\|_F^2\le\|D_wf_E(a)\|_F^2=\sum_i k_i^2(1-a_i^2)\le2
+\]
+is incompatible with these eigenvalues when $S_J\succ0$.
+For $\rank S_J=2$, equality forces $a$ to be the principal axis corresponding to the largest
+principal moment and $A_c$ to be nonzero, symmetric and traceless,
+with $Ma=0$ and $P\mathcal Q\equiv0$ (Supplementary Section~S3).
+Take constant inertial $\lambda$ and constant body $\omega=xn$.
+Then $n=R^T\lambda$ is constant, the tangent equations vanish,
+and $\mu=x^2t_n^TA_c n$. Choose a direction with
+$t_n^TA_c n>0$ and scale $x$ to attain $\mu_*$.
+
+\subsubsection{Case III: $\det K_n\equiv0$ and $d=\mathcal Q(a)\ne0$}\label{sec:deg}
+Here $d\perp a$. Degeneracy forces the restricted quadratic to
+be a perfect square: for a horizontal $\ell$ and $D_n=n^Td$,
+\begin{equation}\label{eq:perfectsquare}
+ n^T\mathcal Q(xn+za)=D_n(z+x\ell^Tn)^2.
+\end{equation}
+Take constant inertial $\lambda$ and
+$\omega=x(s)v_n$, where $v_n=n-(\ell^Tn)a$ and
+$Dn=x(\ell^Tn)t_n$. This motion follows the tangent null
+direction and preserves the constraint. If
+$\rho_n=t_n^T\mathcal H_n v_n\ne0$ at some $n$, the multiplier
+is affine in $Dx$ with coefficient $\rho_n$; choosing the slope
+sets $\mu_*$. Supplementary Section~S3 gives the tangent cancellations.
+
+Otherwise $\mathcal H_n v_n=0$ for all $n$. The transverse map
+then has the form
+\begin{equation}\label{eq:std}
+ P\mathcal Q(w)=dL^2+kLH_a u,\qquad L=z+\ell^Tu,
+\end{equation}
+where harmonicity gives
+\begin{equation}\label{eq:stdtrace}
+ d=-H_a(c+k\ell)/(1+\|\ell\|^2).
+\end{equation}
+The polynomial reduction is detailed in Supplementary Section~S3.
+Along the null direction, $\mu=x^2t_n^T(A_c-c\ell^T)n$.
+A positive value is scaled to $\mu_*$; otherwise
+\begin{equation}\label{eq:neg}
+ t_n^T(A_c-c\ell^T)n\le0\quad\text{for all horizontal unit }n.
+\end{equation}
+The following three subcases complete the construction.
+
+\paragraph*{Case III(a). $\ell=0$.}
+Now $d=-H_ac\ne0$. With constant inertial $\lambda$, take
+$\omega=xn+za$, $Dn=-zt_n$, and write $D_n=t_n^Tc$,
+$G_n=n^Tc$. At $D_n\ne0$, the tangent equation is
+$Dz=-G_nz^2/(2D_n)$ and the normal equation gives
+\begin{equation}\label{eq:muell0}
+ \mu=x^2t_n^TA_c n-D_nxz+\frac{kG_n}{2D_n}z^2.
+\end{equation}
+For $k\ne0$, choose $kG_n/D_n>0$ and $x=0,z\ne0$.
+For $k=0$, choose $z\ne0$ and a sufficiently small $x$ with
+$-D_nxz>0$. Scaling $(x,z)$ sets $\mu_*$; taking $x$ constant
+gives local analytic equations for $(n,z,R)$.
+
+\paragraph*{Case III(b). $\ell\ne0$, $c\ne0$.}
+Use an affine adjoint of fixed inertial direction,
+$\lambda=\rho R(0)n$, $\omega=x_0n/\rho$, $\rho=1+hs$,
+with constant unit body direction $n$. The constraint follows
+from $R(s)n=R(0)n$. Set $\ell_n=\ell^Tn$, $g_n=c^Tn$,
+$D_n=d^Tn$, $P_n=2D_n\ell^Tt_n+\ell_nd^Tt_n$ and
+$S_n=t_n^TA_c n+n^TA_c t_n$. The tangent and normal equations are
+\begin{equation}\label{eq:muaffine}
+ hS_n=x_0\ell_nP_n,\qquad
+ \mu=\frac{x_0^2(t_n^TA_c n-2D_n\ell_n)+hx_0g_n}{(1+hs)^2}.
+\end{equation}
+
+The direction $n$ can be chosen so that either $h$ is free or
+the resulting multiplier takes a positive value near an eigenaxis
+of $\operatorname{sym}A_c$. In the latter case, scaling $x_0,h$
+together sets $\mu_*$. Supplementary Section~S3 gives the direction
+choices, including the case where $\operatorname{sym}A_c$ is scalar. The resulting
+motion is analytic locally where $1+hs\ne0$.
+
+\paragraph*{Case III(c). $\ell\ne0$, $c=0$.}
+Choose $\ell=le_1$, $l>0$. Equation \eqref{eq:stdtrace} gives
+$d=-kl e_2/(1+l^2)$, $k\ne0$. The coefficient comparison in
+Supplementary Section~S3 gives $\ker M=\mathbb R a$ and,
+using \eqref{eq:neg}, $A_c=\alpha I_2$, $\alpha\ne0$.
+Take constant $\lambda$ and $\omega=x_0n$ in \eqref{eq:muaffine}
+with $h=0$, $n=n_xe_1+n_ye_2$. Here
+$P_n=kl^2(2n_y^2-n_x^2)/(1+l^2)$, so the choice
+$n_x^2=2/3$, $n_y^2=1/3$ satisfies the tangent equation and gives
+\[
+ \mu=\frac{2kl^2}{1+l^2}n_xn_yx_0^2.
+\]
+Choose the sign of $n_xn_y$ and scale $x_0$ to obtain $\mu_*$.
+
+The three cases exhaust all nonzero couplings outside
+\eqref{eq:exception}. In each case, the analytic attitude and multiplier
+determine an analytic reference of \eqref{eq:plant}, and
+Section~\ref{sec:action} excludes every local flat chart at its
+reference jet. Reversing the oriented thrust axis gives the same
+construction at any prescribed negative $\mu_*$ failing
+\eqref{eq:geometric}. Its strict sign condition selects at most
+one side for each nonzero coupling, proving Theorem~\ref{thm:positive}.

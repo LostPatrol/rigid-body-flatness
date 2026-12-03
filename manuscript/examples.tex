@@ -1,0 +1,57 @@
+% Rotor realizations, actuator-interior singularities, and planning tests.
+\section{Rotor realizations and design implications}
+\label{sec:examples}
+All examples use $m=1.2$ kg, $a=e_3$ and $g_0=-ga$ with
+$g=9.81$ m/s$^2$. Supplementary Section~S5 gives the complete rotor
+geometries, reference motions and reconstruction procedure. The accompanying
+reproducibility package contains the rotor-force data and verification scripts.
+
+\subsection{Intrinsic singularity with positive rotor forces}
+The allocation in
+Supplementary Section~S5.1 has coupling $C=\alpha P_a$ with
+$\alpha=4$ m$^{-1}$. For $\Omega=10$ rad/s, let $\gamma=J_{33}/m$,
+$h_0=g/(\gamma\alpha\Omega)$ and $\rho=1+h_0s$. The reference is
+\begin{equation}\label{eq:singular-witness}
+R=\exp(s\Omega\widehat a),\quad b=a,\quad
+\mu=g/\rho,\quad \tau=0 .
+\end{equation}
+The affine vector $\lambda=\rho e_1$ satisfies the variational
+obstruction in \eqref{eq:invariant}, proving intrinsic singularity.
+On $|s|\le0.02$ s, all four rotor forces satisfy
+$2.2<u_i<4.7$ N within the $0$--$6$ N limits. Thus positive thrust and an interior
+actuator margin do not by themselves guarantee a local flat chart.
+
+\subsection{Persistence inside actuator limits}\label{sec:interior}
+The second construction establishes that feasible singular motions persist
+under small changes in the physical design. Retaining the first example's
+force directions and inertia but changing the moment allocation gives
+$C=\chi\widehat a$ with $\chi=4$ m$^{-1}$.
+Supplementary Section~S5.2 constructs a spinning singular motion with
+prescribed $\mu(t_0)=\mu_*>0$ and zero torque at $t_0$.
+Any open actuator set containing $H^{-1}\col(m\mu_*,0)$ therefore
+admits a local segment of this motion. With $\mu_*=g$ and
+$\Omega_0=10$ rad/s, the force at $t_0$ is about $3.1$ N per rotor.
+
+At the nominal reference, the tangent velocity Hessian of the constrained action in
+Section~\ref{sec:nondeg} is nonsingular. Varying the initial-data parameter
+$h$ changes $\mu(t_0)$ with nonzero derivative. The implicit function theorem allows $h$ to be adjusted
+to retain the prescribed thrust as the design varies. The allocation
+ranks and strict force margins at $t_0$ persist by continuity in the rotor
+geometry, $m$ and $J$. Continuous dependence gives a common short interval
+of strict rotor feasibility on a smaller open neighborhood of the nominal
+design. The calculation is given in Supplementary Section~S5.2.
+Section~\ref{sec:local-orders} also provides nearby flat motions with
+arbitrarily large minimum inverse order within the same force limits.
+
+\subsection{Reconstruction in the planar family}
+The final example illustrates the reconstruction using output derivatives up to order five in the
+original rotor coordinates. Its inertia and allocation satisfy
+\eqref{eq:exception}, with $\beta=-0.1$ m. Polynomial outputs $(q,\psi)$
+are prescribed on $|s|\le0.25$ s, using $\zeta_0=e_1$ and the implicit
+branches through $R(0)=I$; their coefficients and the rotor geometry are
+listed in Supplementary Section~S5.3.
+At all 201 sample times, the four reconstructed rotor forces lie
+between $3.13$ and $3.27$ N, within the $0$--$6$ N limits.
+On the guaranteed thrust side,
+\eqref{eq:Gjac} and \eqref{eq:margin} ensure that both implicit reconstruction steps
+remain regular. 

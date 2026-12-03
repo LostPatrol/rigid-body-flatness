@@ -1,0 +1,142 @@
+% Invariant allocation test, signed thrust, and the two nonlinear inverses.
+\section{Flatness guarantees at nonzero thrust}
+\label{sec:positive}
+\subsection{Design conditions and their inverses}\label{sec:planar-chart}
+The original allocation matrices determine the transverse coupling.
+Multiplying $[a,C]H=A$ by $P_a$ gives $P_a A=CB$, hence
+\begin{equation}\label{eq:raw-allocation}
+C=P_aAB^T(BB^T)^{-1},\qquad M_c=CJ/m .
+\end{equation}
+Since $Av_0$ is nonzero, $C=0$ is equivalent to $\rank A=1$.
+Reversing $v_0$ exchanges $(a,b,\mu)$ with $(-a,-b,-\mu)$.
+The matrices $P_a,C,M_c$ and the physical inputs are invariant.
+In $M_c=\beta\widehat a$ the sign of $\beta$ changes, leaving
+the shifted point $p+\beta b$ invariant. We may therefore choose the
+axis orientation so that $\mu_*>0$.
+
+\paragraph*{Collinear force directions.}
+For $C=0$ and $\mu>0$, prescribe position $p$ and the local rotation
+angle $\phi$ about the thrust axis in
+$R=S_b(b)\exp(\phi\widehat a)$.
+Then $F_p=D^2p-g_0$, $\mu=\|F_p\|$ and $b=F_p/\mu$.
+The inverse recovers $R$, then $\omega,\tau$ by differentiation.
+These formulas satisfy \eqref{eq:plant} and reproduce $(p,\phi)$
+on the chosen attitude patch. They recover the state and inputs using
+derivatives of $p$ up to order four and of $\phi$ up to order two.
+
+\paragraph*{Planar mass distributions.}
+The mass second-moment matrix $S_J$ has rank three or two for $J\succ0$,
+since $J=(\operatorname{tr}S_J)I-S_J$. If it has rank two and
+$a$ lies in its image, choose an oriented basis with $e_2$ normal
+to the mass plane and $e_3=a$. The normal principal inertia is
+the sum of the other two. In these coordinates \eqref{eq:geometric}
+for positive thrust becomes
+\begin{align}
+J&=\begin{bmatrix}J_x&0&J_{xz}\\0&J_x+J_z&0\\J_{xz}&0&J_z\end{bmatrix},
+\quad M_c=\beta\widehat a,\quad \beta<0,\nonumber\\[-2pt]
+&\hspace{23mm}J_z(J_x-J_z)\ge 2J_{xz}^2 .
+\label{eq:exception}
+\end{align}
+Indeed $a^TJa=J_z$, $J_-+J_+=J_x+J_z$ and
+$J_-J_+=J_xJ_z-J_{xz}^2$. For $J_-<J_+$ let $\theta_a\in[0,\pi/2]$
+be the smaller angle between the thrust line and the $J_-$ principal
+line. The inertia test then requires precisely
+\begin{equation}\label{eq:axis-angle}
+0\le\theta_a\le\arctan\sqrt{J_-/J_+},
+\end{equation}
+by substituting $J_-\cos^2\theta_a+J_+\sin^2\theta_a$ for
+$a^TJa$. For equal in-plane moments, every in-plane thrust axis
+satisfies the test. Write
+$d_i=Re_i$, $\delta=2J_z/(J_x+J_z)$ and $\epsilon=J_{xz}/(J_x+J_z)$.
+Define
+\begin{equation}\label{eq:mathcalM}
+\mathcal M=\begin{bmatrix}1-\delta&2\epsilon\\2\epsilon&\delta\end{bmatrix}.
+\end{equation}
+The last inequality of \eqref{eq:exception} is equivalent to
+$\mathcal M\succeq0$, since $\delta>0$ and
+$\det\mathcal M=(2J_z(J_x-J_z)-4J_{xz}^2)/(J_x+J_z)^2$.
+In the indicated body basis, substituting $M_c=\beta\widehat a$
+in $\mathcal Q$ gives
+\[
+\mathcal Q(w)=\beta\col\big(\delta w_1w_3+\epsilon(w_1^2-w_3^2),
+\,0,\,-w_1^2-w_2^2\big).
+\]
+For the shifted point $q=p+\beta b$, the identity
+$Dq=Z$ follows from $Db=-R\widehat a\,\omega$. Thus
+$F_q=D^2q-g_0$ satisfies
+\begin{align}
+F_q={}&b\big[\mu-\beta(\omega_1^2+\omega_2^2)\big]\nonumber\\
+ &+\beta d_1\big[\delta\omega_1\omega_3+
+                    \epsilon(\omega_1^2-\omega_3^2)\big].
+\label{eq:boundaryF}
+\end{align}
+In particular, $F_q^Tb>0$ and $F_q^Td_2=0$. Choose a constant
+$\zeta_0$ so that $F_q,d_2,\zeta_0$ are independent at the reference
+jet and prescribe the four outputs $(q,\psi)$ with
+$\psi=\zeta_0^Td_2$. The equations
+$d_2^Td_2=1$, $F_q^Td_2=0$ and $\zeta_0^Td_2=\psi$
+recover $d_2$ by the implicit function theorem.
+
+For the second reconstruction step, parametrize the pair $(d_1,b)$
+in $d_2^\perp$ by an angle $\theta$ such that
+$\partial_\theta b=d_1$ and $\partial_\theta d_1=-b$.
+The identity $Dd_2=-\omega_3d_1+\omega_1 b$ gives
+$\omega_1=b^TDd_2$ and $\omega_3=-d_1^TDd_2$ as functions of
+$\theta$. Use the $d_1$ projection of \eqref{eq:boundaryF}:
+\begin{equation}\label{eq:G}
+\mathcal G(\theta)=F_q^Td_1-
+\beta\big[\delta\omega_1\omega_3+\epsilon(\omega_1^2-\omega_3^2)\big]=0 .
+\end{equation}
+At fixed $(F_q,d_2,Dd_2)$, differentiating with respect to $\theta$
+gives $\partial_\theta\omega_1=-\omega_3$ and
+$\partial_\theta\omega_3=\omega_1$. From \eqref{eq:boundaryF} at
+the reference jet,
+\begin{align}
+\mathcal G_\theta
+&=-\mu+\beta\big[\omega_2^2+(\omega_1,\omega_3)\mathcal M
+                                (\omega_1,\omega_3)^T\big]\nonumber\\
+&\le-\mu<0.
+\label{eq:Gjac}
+\end{align}
+The resulting branch gives $R=[d_1,d_2,b]$ and $p=q-\beta b$.
+Differentiate for $Dp,\omega,\tau$, and set
+$\mu=F_q^Tb+\beta(\omega_1^2+\omega_2^2)$. Then the three projections
+in \eqref{eq:boundaryF} hold, proving the reconstructed dynamics.
+On an open output cylinder, the reconstruction and output maps are
+mutually inverse on the chosen reference branches. The first
+step uses $D^2q$ and $\psi$; the second additionally uses $D^3q$ and
+$D\psi$ through $Dd_2$. Two further time differentiations recover
+torque. The inverse therefore uses derivatives of $q$ up to order five
+and of $\psi$ up to order three.
+
+\paragraph*{Motion-specific coverage and margins.}
+The two implicit steps also give a test for individual motions beyond
+the conditions guaranteeing flatness at every jet. For any rank-two
+mass distribution with
+$a\in\operatorname{im}S_J$ and $M_c=\beta\widehat a$, $\beta\ne0$,
+the identities for $F_q$ and $\mathcal G_\theta$ above remain valid
+for either sign of $\beta$, independently of the inertia inequality.
+It suffices that $F_q\ne0$ and
+\[
+-\mu+\beta\big[\omega_2^2+
+(\omega_1,\omega_3)\mathcal M(\omega_1,\omega_3)^T\big]\ne0 .
+\]
+For example, on a constant spin $\omega=\Omega e_2$ about the
+mass normal, $\tau=0$ and both tests reduce to
+$\mu\ne\beta\Omega^2$. A zero-thrust jet with $\Omega\ne0$
+therefore also admits a chart of inverse order at most five.
+
+At a regular first reconstruction step, select the inertial coordinate
+vector
+$\zeta_0$ maximizing $|\zeta_0^T(F_q\times d_2)|$. This minor is
+at least $\|F_q\|/\sqrt3$ because $F_q\perp d_2$. The scalar
+derivative of $\psi$ along the unit tangent to the circle is at
+least $1/\sqrt3$ in magnitude. On the thrust side specified by
+\eqref{eq:geometric},
+$\|F_q\|\ge|\mu|$ and, since $\mathcal M\succeq0$ has trace one,
+\begin{equation}\label{eq:margin}
+|\mathcal G_\theta|\ge|\mu|+
+|\beta|\lambda_{\min}(\mathcal M)\|\omega\|^2 .
+\end{equation}
+
+\input{necessity}

@@ -1,0 +1,130 @@
+% Two-sided completion of the projected chains used for axis and height.
+\subsection{Completion with one free signal}
+\label{sec:completion}
+The axis and height reductions below retain selected physical signals
+as outputs. The remaining local angle about the thrust axis supplies
+one free scalar signal, which recovers the kernel variables of a
+projected chain by finite differentiation. The construction is related
+to the chain projection of \citet[Sec.~2]{Malrait2001} and the
+differential right-inverse splittings of
+\citet[Thm.~2 and Cor.~2]{Quadrat2005} and
+\citet[Cor.~4]{QuadratAnalytic2010}.
+
+Each reduction has a state $X\in\mathbb R^n$ and
+$m_u=1$ or $2$ inputs $u$ satisfying
+\begin{equation}\label{eq:param-system}
+DX=\mathsf A X+\mathsf B u+d .
+\end{equation}
+The coefficients $\mathsf A,\mathsf B$ depend on time and finite
+jets of freely assignable signals $\sigma$. There is one additional
+free scalar signal $\chi$. The inhomogeneous term $d$ may also depend
+on a finite jet of $\chi$. We construct a chart retaining $\sigma$ whenever a finite
+prefix of the controllability columns
+$C_0=\mathsf B$, $C_{j+1}=\mathsf A C_j-DC_j$
+\citep{Silverman1967} spans the state space.
+
+\paragraph*{Eliminate the inhomogeneous term.}
+For $\mathscr L=[DI-\mathsf A,-\mathsf B]$, put
+\[
+U_0=\col(0,-I_{m_u}),\qquad U_{j+1}=U_jD-\col(C_j,0).
+\]
+The product rule gives $\mathscr L U_j=C_j$ (Supplementary Section~S1).
+Choose an invertible matrix $\mathcal C_I$ formed by scalar columns
+of the prefix, and let $U_I$ contain the corresponding columns of the
+$U_j$. Then
+$\mathscr R=U_I\circ\mathcal C_I^{-1}$ is a differential right
+inverse of $\mathscr L$ on the open cylinder where this minor is
+nonzero. Subtract $\mathscr R d(\sigma,\chi)$ from $(X,u)$.
+This differential shift is reversible at fixed $(\sigma,\chi)$.
+Below $(X,u)$ denote the shifted homogeneous variables.
+
+\paragraph*{Project the chain and recover its kernel.}
+Take a full-rank prefix through $K$, put $l=K+1$ and
+$M=[C_K,\ldots,C_0]$. Let $W$ select the $d_w=m_u l-n$ scalar
+slots omitted by $I$. The stacked matrix $P=\col(M,W)$ is invertible
+because the selected minor is. For blocks $\xi_1,\ldots,\xi_l$ of
+size $m_u$, define $S\xi=(\xi_2,\ldots,\xi_l,0)$,
+$E_1\xi=\xi_1$ and $E_lu=\col(0,\ldots,0,u)$. Set
+\begin{align}
+\mathsf F&=S+\mathsf B_1 E_1,\qquad
+\mathsf B_1=P^{-1}\col(C_{K+1},0),\nonumber\\
+DM+M\mathsf F&=\mathsf A M,\qquad ME_l=\mathsf B.
+\label{eq:chain-id}
+\end{align}
+The identities follow column by column from the recurrence.
+For $d_w>0$ choose a vector polynomial in time $k_w$, specified
+below, and set $\kappa=P^{-1}\col(0,k_w)$. The lifted chain and
+its two projections are
+\begin{align}
+D\xi&=\mathsf F\xi+E_lu+\kappa z_c,\quad
+X=M\xi,\quad w=W\xi,\nonumber\\
+Dw&=A_w w+d_w^*+k_wz_c,\label{eq:kernel-chain}\\
+A_w&=W\mathsf F P^{-1}\binom{0}{I_{d_w}},\nonumber\\
+d_w^*&=W\mathsf F P^{-1}\col(X,0)+WE_lu.\nonumber
+\end{align}
+Since $M\kappa=0$, the $M$ projection gives the homogeneous form of
+\eqref{eq:param-system}. For given $(X,u)$, the term $d_w^*$ is known.
+
+Define $g_0^w=k_w$ and $g_{j+1}^w=A_w g_j^w-Dg_j^w$.
+The coefficient of $D^jk_w$ in $g_j^w$ is $(-1)^jI_{d_w}$.
+We can therefore prescribe the derivatives of $k_w$ at $t_0$
+successively so that $g_j^w(t_0)=e_{j+1}$ for $j<d_w$. Fix the
+resulting Taylor polynomial. The matrix
+$G_w=[g_0^w,\ldots,g_{d_w-1}^w]$ stays invertible on a finite open
+cylinder in $\sigma$. Use the free scalar signal $\chi$ as an
+observation of the kernel variables:
+\begin{equation}\label{eq:spin-observation}
+\chi=q_w w,\qquad q_w=e_{d_w}^TG_w^{-1}.
+\end{equation}
+Successive derivatives through $D^{d_w-1}\chi$ recover $w$;
+the next derivative recovers $z_c$. The observation matrix multiplied
+by $G_w$ is anti-triangular with unit anti-diagonal, which makes this
+recovery invertible. Supplementary Section~S1 gives the derivative
+recursion and the known inhomogeneous terms.
+
+\paragraph*{Reconstruction and output recovery.}
+The free outputs are $(\sigma,y,z_c)$ with $y=\xi_1\in\mathbb R^{m_u}$.
+In the axis reduction these are two axis coordinates, one chain
+output, and $z_c$; in the height reduction they are one height
+coordinate, two chain outputs, and $z_c$. Both reductions therefore
+have four scalar outputs.
+Write $\mathsf B_{1,i},\kappa_i$ for the blocks in the chain.
+Reconstruction uses
+\begin{align}
+\xi_1&=y,\quad
+\xi_{i+1}=D\xi_i-\mathsf B_{1,i}y-\kappa_i z_c\quad(i<l),\nonumber\\
+u&=D\xi_l-\mathsf B_{1,l}y-\kappa_lz_c,\qquad X=M\xi.
+\label{eq:chain-rec}
+\end{align}
+Recover $\chi$ from \eqref{eq:spin-observation}, then add
+$\mathscr R d(\sigma,\chi)$ to recover the original $(X,u)$.
+Conversely, given the system variables, use the available $\chi$
+for the shift, recover $w,z_c$ from the observation equations, and set
+$\xi=P^{-1}\col(X,w)$, $y=E_1\xi$. The residual in the lifted
+chain has projections $DX-\mathsf A X-\mathsf B u$ and
+$Dw-A_w w-d_w^*-k_w z_c$, both zero. Invertibility of $P$ gives
+the lifted chain, while the observation equations recover the same
+$w,z_c$ from a reconstructed motion. These facts establish both
+inverse identities.
+If $d_w=0$, use $P=M$ and $\kappa=0$, and carry $z_c=\chi$
+as a free output. Every step uses finite differentiation.
+Nonvanishing of the selected minor and the observation determinant
+defines an open set of retained output jets, permitting arbitrary
+nearby free outputs.
+
+\subsection{Application at full axis rank}\label{sec:axis}
+Choose a local attitude section $S_b$ with $S_b(b)a=b$ and
+write $R=S_b(b)\exp(\phi\widehat a)$. Retain two local coordinates
+of $b$ as $\sigma$ and use the local angle $\phi$ for $\chi$.
+Then \eqref{eq:param-system} is the six-state translation with
+$\mathsf A=A_0$, $\mathsf B=\col(0,b)$ and
+$d=\col(0,g_0+RC\tau/m)$. The inhomogeneous term is a known finite
+differential function of $(b,\phi)$ through \eqref{eq:angular}.
+Let $K$ be the smallest index for which the columns
+$c_0,\ldots,c_K$ in \eqref{eq:columns} span the translation state
+space, and use $K=\infty$ when $r<6$. The selected nonzero minor at
+finite $K$ may use nonconsecutive columns.
+For $r=6$, the construction recovers $(p,Dp,\mu,\phi)$; the
+attitude section and \eqref{eq:angular} recover the remaining
+variables. The attitude coordinates and differential shift are reversible
+for arbitrary $C$.

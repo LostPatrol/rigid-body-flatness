@@ -1,0 +1,219 @@
+\section{Nondegenerate tangent Hessian}
+\label{supp:nondeg}
+Use the notation of Section~5.2: $M=M_c$, $P=P_a$, $H_a=\widehat a$,
+$w=u+za$, $t_n=H_a n$ and
+$\mathcal H_v=\nabla_w^2(v^T\mathcal Q(w))$. The ordered frame $(n,t_n,a)$
+is positively oriented. The quadratic homogeneity gives
+$\partial_w(n^T\mathcal Q(w))=\mathcal H_nw$.
+Each $\mathcal H_v$ is constant and depends linearly on $v$.
+Here $n$ is a unit vector perpendicular to $a$.
+
+Write $M=\bigl[\begin{smallmatrix}A_c&c\\0&0\end{smallmatrix}\bigr]$,
+with $D_s=A_c+A_c^T-\operatorname{tr}(A_c)I_2$ and
+$\mathcal L n=D_sn+a(c^Tn)$.
+The norm $\|\cdot\|_{\rm quad}$ is the Frobenius norm of the stacked
+symmetric quadratic coefficient matrices; a unit monomial $xy$ has
+squared norm $1/2$. In a principal basis,
+$f_E(w)_i=k_iw_jw_k$ with $k_i=(J_k-J_j)/J_i$ for cyclic indices.
+The physical inertia condition gives $|k_i|\le1$, yielding the bound
+\eqref{eq:normbound} in the main paper. These identities are invariant
+under oriented orthonormal basis changes.
+
+\subsection*{Constraint acceleration and multiplier coefficients}
+At the reference time $R=I$, let $w=xn+yt_n+za$, $\lambda_0=n$ and
+$\lambda_1=hn+lt_n-ya$. For $n_\lambda=R^T\lambda$ and $n_1=R^T\lambda_1$,
+\[
+ Dn_\lambda=n_1-w\times n_\lambda,\qquad Dn_1=-w\times n_1.
+\]
+At the reference time, $Dn_\lambda=hn+(l-z)t_n$, so the constraint and its first
+derivative hold. A second differentiation gives
+\begin{align*}
+ 0=a^TD^2n_\lambda
+ &=a^T[-w\times\lambda_1-Dw\times n-w\times Dn_\lambda]\\
+ &=t_n^TDw-2xl+xz+2yh.
+\end{align*}
+The coefficient of $Dw$ in $\mathcal E_\lambda$ is $-\mathcal H_n$.
+The tangent space for variations of the attitude on the moving constraint
+is $\operatorname{span}\{n,a\}$ in body coordinates; the constraint gradient
+is $t_n=a\times n\ne0$, so the constraint is regular.
+In local analytic coordinates on the constraint the acceleration
+coefficient is congruent to $K_n=[n,a]^T\mathcal H_n[n,a]$. When $K_n$ is
+invertible, the two tangent equations uniquely determine the two free
+acceleration components, and the normal equation determines $\mu$.
+Equivalently choose $\nu$ with $\nu^Tt_n=1$,
+$\nu^T\mathcal H_n[n,a]=0$. Existence and uniqueness follow by solving the
+two tangent equations for the tangential part of $\nu$ using $K_n$.
+At the reference time $\mu=-\nu^T\mathcal E_\lambda$.
+
+Because $\pi=\mathcal H_{n_\lambda}w-M^T n_1$, differentiating it yields
+\[
+ D\pi=\mathcal H_{n_1-w\times n_\lambda}w+\mathcal H_{n_\lambda}Dw
+       +M^T(w\times n_1).
+\]
+The terms in $\mathcal E_\lambda$ linear in $\lambda_1$ at the reference time,
+apart from the acceleration term, are
+\begin{align*}
+ &-(Mw)\times\lambda_1-(M^T\lambda_1)\times w
+        -\mathcal H_{\lambda_1}w-M^T(w\times\lambda_1)\\
+ &\qquad = w\times[(M+M^T-\operatorname{tr}(M)I)\lambda_1]
+           -\mathcal H_{\lambda_1}w .
+\end{align*}
+The equality uses
+$(Mx)\times y+x\times(My)=(\operatorname{tr}(M)I-M^T)(x\times y)$.
+For a horizontal $v$, the matrix $M+M^T-\operatorname{tr}(M)I$ maps $v$
+to $\mathcal L v=D_sv+a(c^Tv)$. Define $\chi=\nu^T\mathcal H_nt_n$.
+The acceleration contribution to the projected equation is
+$-\nu^T\mathcal H_nDw=-\chi(2xl-xz-2yh)$. Thus the coefficients of $h$ and
+$l$ in $\nu^T\mathcal E_\lambda$ are respectively
+\begin{align}
+ w^T(\mathcal L n\times\nu+\chi t_n),\label{supp:hcoeff}\\
+ w^T(\mathcal L t_n\times\nu-\mathcal H_{t_n}\nu-2\chi n).\label{supp:lcoeff}
+\end{align}
+For the first expression we used $\mathcal H_n\nu=\chi t_n$,
+which follows from the two tangential annihilation conditions and symmetry.
+The remaining terms, including the $-ya$ part of $\lambda_1$, do not depend
+on $h,l$ at fixed $w$. Therefore any nonzero coefficient in
+\eqref{supp:hcoeff}--\eqref{supp:lcoeff} permits a prescribed multiplier at the reference time.
+If both vanish for every $w$, the first gives
+$\nu\times\mathcal L n=\chi t_n$. Dotting with $\nu$ gives $\chi=0$.
+The second then gives $\mathcal H_{t_n}\nu=-\nu\times\mathcal L t_n$,
+and $\mathcal H_n\nu=0$, as required by Case~I.
+
+\subsection*{Case I(a): the quadratic coefficient norm}
+
+$D_s$ is invertible and $D_s^2=d_s^2I_2$ with $d_s>0$.
+Put $\ell=D_s^{-1}c$. The identities \eqref{eq:nondegId} of the main
+paper imply that $\nu$ is proportional to $\mathcal L n$. By density,
+\begin{align*}
+\mathcal H_n\mathcal L n&=0,\quad
+\mathcal H_{t_n}\mathcal L n=-\mathcal L n\times\mathcal L t_n,\\
+\mathcal H_n\mathcal L t_n&=\mathcal L n\times\mathcal L t_n .
+\end{align*}
+The last follows by applying the second identity with $t_n$ and
+$-n$. The plane $\operatorname{im}\mathcal L$ is
+$z=\ell^Tu$. For either Hessian $\mathcal H_n,\mathcal H_{t_n}$,
+its restriction as a bilinear form to the basis
+$(\mathcal L n,\mathcal L t_n)$ vanishes: the diagonal and mixed
+products are zero by the displayed identities and orthogonality
+of a cross product to its factors. Thus both horizontal quadratic
+components vanish on the plane, and polynomial division by
+$z'=z-\ell^Tu$ gives $P\mathcal Q=z'B_*u+d(z')^2$.
+The first identity implies $n^TB_*D_sn=0$ for all $n$, hence
+$B_*D_s$ is skew. Write $B_*D_s=\gamma_s d_s^2 H_a$.
+Since $\mathcal L n\times\mathcal L t_n=-d_s^2(a-\ell)$, the
+second identity gives
+$(a-\ell)t_n^TB_*D_sn=d_s^2(a-\ell)$, so $\gamma_s=1$.
+Thus $B_*=H_aD_s$. In the transverse identity \eqref{eq:quadproj} of the main paper, harmonicity of
+$Mf_E$ gives
+$0=-2H_aD_s\ell+2(1+\|\ell\|^2)d+2H_ac$.
+Using $c=D_s\ell$ yields $d=0$. Therefore
+\begin{equation}\label{eq:badnorm}
+ -H_a Mf_E(w)=z(A_c+D_s)u+cz^2-(\ell^Tu)D_su.
+\end{equation}
+The $zu$, $z^2$ and purely horizontal terms are orthogonal in the
+quadratic coefficient norm. Since $D_s^TD_s=d_s^2 I_2$, the
+purely horizontal term has squared norm
+$\tfrac32 d_s^2\|\ell\|^2=\tfrac32\|c\|^2$
+(by rotating $\ell$ to a coordinate axis). The total squared norm
+is therefore $\tfrac12\|A_c+D_s\|_F^2+\tfrac52\|c\|^2$.
+Writing $A_c$ as the sum of scalar, skew and traceless symmetric
+parts, $D_s$ is twice the last part, so
+$\|A_c+D_s\|_F^2=\|A_c\|_F^2+2\|D_s\|_F^2$.
+This contradicts \eqref{eq:normbound}; at least one coefficient
+of $h,l$ must be nonzero.
+
+
+\subsection*{Case I(b): the common kernel and physical inertia}
+
+If $c\ne0$, the second condition of \eqref{eq:nondegId} forces $\nu$ parallel to $a$ at any generic nonsingular direction with $c^Tn\ne0$, contradicting $\nu^Tt_n=1$. Hence $c=0$ and $M=\alpha P+\beta H_a\ne0$, invertible on the horizontal plane. The first and third identities of \eqref{eq:nondegId} give $D_w(P\mathcal Q)(\nu)=0$. Let $u=P\nu\ne0$. Using $D_wf_E(\nu)=\widehat\nu-2J^{-1}\widehat\nu S_J$, obtained by
+differentiating $f_E$ and using
+$J\widehat\nu+\widehat{J\nu}+\widehat\nu J=\operatorname{tr}(J)\widehat\nu$,
+we can differentiate \eqref{eq:quadproj} at $\nu$. Because $M$ is
+invertible on the horizontal plane and commutes with $H_a$, the
+common-kernel condition becomes
+\[
+0=P D_wf_E(\nu)-(a^T\nu)H_a-H_au\,a^T.
+\]
+Using $P\widehat\nu=(a^T\nu)H_a-H_au\,a^T$ gives
+\[
+ PJ^{-1}\widehat\nu S_J=-H_a u\,a^T.
+\]
+For $S_J\succ0$, transpose \eqref{eq:kernelphys} and apply it to $u$ to obtain $\widehat\nu J^{-1}u=0$, or $J\nu=\gamma u$.
+Here $\gamma>0$ follows from $\nu^TJ\nu=\gamma\|u\|^2$.
+Since $J^{-1}\widehat\nu=(\det J)^{-1}\widehat{J\nu}J$ and
+$P\widehat u=-H_a u\,a^T$, \eqref{eq:kernelphys} gives
+$S_JJa=(\det J/\gamma)a$. When $S_J\succ0$, $S_JJ$ has the same
+eigenspaces as $J$, since the difference of its principal eigenvalues is
+$-(J_i-J_j)(S_J)_k$. Consequently $a$ is principal, $\nu=u$ and $u$
+is principal with inertia $\gamma$. The eigenvalue relation is
+$S_aJ_a=\det J/\gamma=J_aJ_t$,
+where $J_t$ is the third principal inertia orthogonal to $a,u$.
+Thus $S_a=J_t$, or $J_u=J_a+J_t$, which gives $S_u=0$,
+contrary to $S_J\succ0$.
+
+
+For $\rank S_J=2$, apply \eqref{eq:kernelphys} of the main paper to
+$k_0\in\ker S_J$ to obtain $a\perp k_0$. An oriented basis with
+$e_2=k_0$, $e_3=a$ gives the planar inertia used below.
+
+\subsection*{Case I(b): the planar mass distribution}
+Here $a=e_3$, $M=\alpha P+\beta H_a$, and $J$ has the planar form of the
+main text. Put $F_0=\delta w_1w_3+\epsilon(w_1^2-w_3^2)$. The in-plane block of $Jf_E=w\times Jw$ and the normal principal
+moment $J_x+J_z$ give
+\[
+ f_E(w)_1=-w_2w_3,\qquad f_E(w)_2=w_1w_3-F_0,
+ \qquad f_E(w)_3=w_1w_2 .
+\]
+Substitution in $\mathcal Q=Mf_E-w\times Mw$ gives
+\[
+ \mathcal Q(w)=(\beta F_0,-\alpha F_0,-\beta(w_1^2+w_2^2))^T.
+\]
+To compute the multiplier at a pure axis spin, take $w=va$ and
+constant inertial $\lambda$, with body vector $n=(n_x,n_y,0)^T$ at the reference time.
+Define $B_n=\beta n_x-\alpha n_y$, $B_t=-\beta n_y-\alpha n_x$ and
+\[
+ H_0=\begin{bmatrix}2\epsilon&0&\delta\\0&0&0\\\delta&0&-2\epsilon\end{bmatrix},
+ \qquad A_*=2\epsilon n_x X+\delta Z .
+\]
+Then $\mathcal H_n=B_n H_0$, $\mathcal H_{t_n}=B_t H_0$, and
+$\det K_n=-n_x^2B_n^2(\delta^2+4\epsilon^2)$. Since $Dn=-v t_n$ and
+$Dw=Xn+Za$, the individual terms in the Euler expression are
+\begin{align*}
+ \mathcal Q(w)\times n &=\epsilon v^2 B_t a,\\
+ \pi&=B_n v(\delta e_1-2\epsilon a),\qquad
+ \pi\times w=-\delta v^2 B_n e_2,\\
+ D\pi&=B_n H_0(Xn+Za)-v^2 B_t(\delta e_1-2\epsilon a).
+\end{align*}
+Projection onto $n,a,t_n$ yields
+\begin{align*}
+ n^T\mathcal E_\lambda&=\delta v^2(B_t n_x-B_n n_y)-B_n n_x A_*,\\
+ a^T\mathcal E_\lambda&=-\epsilon v^2B_t-B_n(\delta n_x X-2\epsilon Z),\\
+ t_n^T\mathcal E_\lambda&=-\delta v^2(B_n n_x+B_t n_y)+B_n n_y A_*.
+\end{align*}
+The first two equations vanish on the constraint dynamics. Written in
+terms of $X,Z$, they are
+\begin{align*}
+B_n n_x (2\epsilon n_x X+\delta Z)&=\delta v^2(B_t n_x-B_n n_y),\\
+B_n(\delta n_x X-2\epsilon Z)&=-\epsilon v^2B_t .
+\end{align*}
+For a regular choice $n_xB_n\ne0$, the first gives
+$B_n A_*=\delta v^2(B_t-B_n n_y/n_x)$.
+Substitute into the last equation, use $n_x^2+n_y^2=1$, and change sign:
+\[
+ \mu=-t_n^T\mathcal E_\lambda
+     =\delta v^2B_n/n_x=\delta v^2(\beta-\alpha n_y/n_x).
+\]
+
+For the remaining skew coupling $\alpha=0$, take $n=e_1$ and $w=(u,0,v)^T$.
+Here $K_n=\beta\bigl[\begin{smallmatrix}2\epsilon&\delta\\
+\delta&-2\epsilon\end{smallmatrix}\bigr]$ is nonsingular.
+Now $Dn=-ve_2$, $\mathcal H_{e_2}=0$, and $D\pi=\beta H_0Dw$ has zero
+$e_2$ component. The two other contributions are
+\[
+ e_2^T(\mathcal Q\times n)=-\beta u^2,\qquad
+ e_2^T(\pi\times w)=\beta[(\delta u-2\epsilon v)u-(2\epsilon u+\delta v)v].
+\]
+Consequently
+$\mu=\beta[(1-\delta)u^2+4\epsilon uv+\delta v^2]
+=\beta(u,v)\mathcal M(u,v)^T$. The tangent Hessian is invertible for this
+choice because $\beta\ne0$ and $\delta>0$. These are the multiplier formulas of Case~I(b).

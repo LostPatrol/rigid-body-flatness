@@ -1,0 +1,79 @@
+% Exact flatness classification for the parallel-thrust model.
+\section{Exact flat locus for parallel thrust}
+\label{sec:parallel}
+We prove Theorem~\ref{thm:parallel} by combining two routes to
+flatness. Full axis rank gives the chart of Section~\ref{sec:axis},
+including when the thrust Taylor series is zero. The second route
+retains height as an output. For finite $k=\nu(\mu)$, rotate the inertial
+coordinates so that $b_3\ne0$ at the reference jet and retain height
+$p_3$ as a free output. Let $f_i=b_i/b_3$, $i=1,2$, and put
+\begin{align}
+h_3&=D^2p_3-g_{03}=b_3\mu,\label{eq:height}\\
+x_i&=p_i-g_{0i}s^2/2,\qquad D^2x_i=h_3 f_i .\nonumber
+\end{align}
+There are two double-integrator blocks, each with input column
+$(0,h_3)^T$. The recurrence \eqref{eq:columns} gives for $j\ge1$
+\begin{equation}\label{eq:explicit-columns}
+c_j=\col\big((-1)^{j-1}jD^{j-1}b,\,(-1)^jD^jb\big).
+\end{equation}
+Since $\nu(h_3)=k$, applying \eqref{eq:explicit-columns} with
+scalar $h_3$ in place of $b$ yields the block determinant
+\begin{equation}\label{eq:height-minor}
+\det[c_k,c_{k+1}](t_0)=-(k+1)(D^kh_3(t_0))^2\ne0 .
+\end{equation}
+The two minors give a rank-four selection for the two-input system.
+Apply the construction of Section~\ref{sec:completion} with $\sigma=p_3$
+and $\chi=\phi$.
+Its inverse gives the slopes and the horizontal states.
+Normalize $(f_1,f_2,1)^T$ with the fixed local sign of $b_3$,
+reconstruct $R$ using $\phi$, and use $\mu=h_3/b_3$.
+Equation \eqref{eq:angular} recovers the inputs. This gives a
+reversible chart on the patch $b_3\ne0$ with both minors nonzero.
+For example, $b=e_3$ and $\mu=s$ give nonzero minors at $t_0$,
+so a single smooth chart covers the thrust sign change.
+
+For necessity, if $r<6$ take a nonzero column annihilator
+$(-\lambda_1^T,\lambda_0^T)$. By \eqref{eq:explicit-columns},
+\[
+D^j(\lambda^Tb)(t_0)=(-1)^j(-\lambda_1^T,\lambda_0^T)c_j(t_0).
+\]
+For $C=0$ we have $T=E=L=0$ and $h_\eta=\mu\widehat b\lambda$.
+When $\mu$ is the zero series the nonzero annihilators of the
+axis are exactly the formal adjoint certificates. When $\mu$ is a
+nonzero series, $h_\eta=0$ implies $b\times\lambda=0$ over the
+integral domain $\mathbb R[[s]]$. Then $h_\mu=0$ and $b^Tb=1$
+imply $\lambda=0$. Section~\ref{sec:variation} and the two
+nonlinear constructions give all equivalences of
+Theorem~\ref{thm:parallel}.
+This formal criterion uses the full Taylor jet. It differs from
+frozen-time and interval controllability: a smooth thrust history may
+have zero Taylor series at an isolated time without vanishing on an
+interval.
+
+\paragraph*{Evaluating the order obstruction.}
+Let $K$ denote the first full-rank index defined in
+Section~\ref{sec:axis}, and set $k=\nu(\mu)$.
+If $k=\infty$, only the thrust rows in \eqref{eq:weighted}
+contribute, so $q_{\rm var}=K+1$, including $K=\infty$.
+For finite $k$, let $d_k$ be the dimension of the span of
+$b,Db,\ldots,D^{k+1}b$ at $t_0$. Then
+\begin{equation}\label{eq:qvar-parallel}
+q_{\rm var}=
+\begin{cases}
+K+1 & K\le k+1,\\
+k+3 & K>k+1,\ d_k=3,\\
+k+4 & K>k+1,\ d_k<3 .
+\end{cases}
+\end{equation}
+Indeed, through $q=k+2$ only the axis rows contribute. At $q=k+3$,
+the first angular row with nonzero thrust coefficient imposes
+$b(t_0)\times\lambda_0=0$. With $h_\mu(t_0)=0$ this gives
+$\lambda_0=0$. The thrust rows then require $\lambda_1$ orthogonal
+to the span defining $d_k$. At $q=k+4$ the next angular derivative
+also gives $b(t_0)\times\lambda_1=0$, which together with
+$Dh_\mu(t_0)=0$ eliminates the remaining kernel. In particular, at
+every nonzero-thrust parallel jet $k=0$, $K\ge5$ and
+$d_0\le2$. Thus $q_{\min}\ge4$ at each such jet, with equality
+by the chart based on position and the local angle in
+Section~\ref{sec:planar-chart}.
+

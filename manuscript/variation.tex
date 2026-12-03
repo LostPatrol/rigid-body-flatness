@@ -1,0 +1,138 @@
+% Affine variational invariants and the constrained rotational action.
+\section{Variational tools and reconstruction}
+\label{sec:tools}
+The variational equations provide both an obstruction to flatness and
+lower bounds on inverse differentiation order. We then use a constrained
+rotational action to construct singular motions and complete controllable
+reductions to local flat charts.
+
+Set $f_E(w)=J^{-1}(w\times Jw)$. The quadratic
+map $\mathcal Q(w)=M_cf_E(w)-w\times M_cw$ gives the following
+equivalent momentum equations with $Z=Dp-RM_c\omega$:
+\begin{equation}\label{eq:momentum}
+Dp=Z+RM_c\omega,\qquad DZ=g_0+b\mu+R\mathcal Q(\omega).
+\end{equation}
+
+\subsection{Formal variational invariants}
+\label{sec:variation}
+Write $\delta R=\widehat\eta R$. Then $\delta\omega=R^TD\eta$ and
+\[
+\delta\tau=JR^TD^2\eta+N R^TD\eta,\quad
+N=-J\widehat\omega-\widehat{J\omega}+\widehat\omega J .
+\]
+Set $T=RCJR^T/m$, $E=RCNR^T/m$, $L=E-2DT$ and $F=D^2p-g_0$.
+Varying \eqref{eq:plant} gives
+\begin{equation}\label{eq:force-variation}
+D^2\delta p=b\,\delta\mu+TD^2\eta+ED\eta-\widehat F\eta .
+\end{equation}
+With $z_v=\delta p-T\eta$, $v_z=Dz_v-L\eta$ and
+$K_v=-\widehat F-D^2T-DL$, this becomes
+\begin{equation}\label{eq:variation-shear}
+Dz_v=v_z+L\eta,\qquad Dv_z=b\,\delta\mu+K_v\eta .
+\end{equation}
+The angular input $D^2\eta$ independently drives $(\eta,D\eta)$.
+An affine inertial vector $\lambda=\lambda_0+s\lambda_1$ gives
+\begin{align}
+I&=\lambda^Tv_z-\lambda_1^Tz_v,\qquad
+DI=h_\mu\delta\mu+h_\eta^T\eta,\nonumber\\
+h_\mu&=\lambda^Tb,\qquad h_\eta=K_v^T\lambda-L^T\lambda_1 .
+\label{eq:invariant}
+\end{align}
+If $(\lambda_0,\lambda_1)\ne0$, independent initial translation
+variations allow $I(t_0)\ne0$. In the formal adjoint equations, a
+covector annihilating the angular input has zero row on $D\eta$.
+Its adjoint equation forces the row on $\eta$ to vanish too.
+The remaining two adjoint rows are $-\lambda_1^T,\lambda^T$ and
+give a formal adjoint annihilating the inputs exactly when
+$(h_\mu,h_\eta)\equiv0$ as Taylor series. Indeed, a covector at $t_0$
+annihilates every iterated controllability column precisely
+when its formal adjoint evolution annihilates the input matrix
+to every order, by the product rule and the column recurrence.
+This characterizes formal controllability rank loss in the full
+time-varying variational system.
+
+\paragraph*{Vanishing-order obstruction.}
+Differentiating both inverse identities of a local flat chart gives
+mutually inverse linear differential maps along the reference motion.
+Passing to formal Taylor series preserves both inverse identities and
+the freedom to assign the output variations $\delta y$.
+Write $I=P(D)\delta y$ and each scalar
+channel $w_i$ of $(\delta\mu,\eta)$ as $M_i(D)\delta y$, with coefficients
+on the left. In the identity $D\circ P=\sum_i h_iM_i$, descending
+coefficient comparison gives
+\begin{equation}\label{eq:descending}
+P_j=\sum_{l>j}(-D)^{l-j-1}\sum_i h_i M_{i,l},
+\end{equation}
+where $P_j$ and $M_{i,l}$ are the coefficient rows at derivative orders
+$j$ and $l$, respectively. If every
+nonzero channel has $\ord M_i\le\nu(h_i)$, each term vanishes at $t_0$,
+since $l-j-1<\nu(h_i)$ for its nonzero summands. Thus $I(t_0)$ would
+vanish for all variations. In particular, if $h_\mu$ and $h_\eta$
+vanish as formal series for a nonzero affine $\lambda$, no local flat
+chart exists.
+
+For a chart of inverse differentiation order at most $q\ge2$,
+$\delta\mu$ has differential order at most $q$. The leading torque
+coefficient $JR^T$ is
+invertible, so a nonzero $\eta$ operator of order $d$ produces a
+$\delta\tau$ operator of order $d+2$, hence $d\le q-2$. It follows
+that a chart with inverse order at most $q$ requires injectivity of the
+linear map $\mathcal V_q$ on $(\lambda_0,\lambda_1)$ given by
+\begin{equation}\label{eq:weighted}
+\left((D^j h_\mu)_{j=0}^{q-1},\
+      (D^j h_\eta)_{j=0}^{q-3}\right)\Big|_{t_0},
+\end{equation}
+with the second list empty for $q=2$. Let $q_{\rm var}$ be the
+smallest $q\ge2$ with $\rank\mathcal V_q=6$, or $\infty$ if none
+exists. Then $q_{\min}\ge q_{\rm var}$ on the flat locus.
+The kernels are nested subspaces of $\mathbb R^6$. If none is
+zero, their intersection contains a nonzero affine certificate.
+Thus full formal rank has a finite witness at each jet where it holds.
+
+\subsection{A constrained action for singular motions}
+\label{sec:action}
+To construct motions carrying a nontrivial variational invariant, we
+recast the vanishing conditions for its derivative as constrained
+stationarity equations.
+For affine $\lambda$ with $\lambda_0\ne0$, put
+$n_\lambda=R^T\lambda$, $n_1=R^T\lambda_1$ and define
+\begin{equation}\label{eq:action-density}
+\mathcal L_\lambda=n_\lambda^T\mathcal Q(\omega)-n_1^TM_c\omega,
+\qquad \pi=\partial_\omega\mathcal L_\lambda .
+\end{equation}
+The following identities, holding on an interval or as formal series,
+certify an intrinsic singularity:
+\begin{align}
+\mathcal E_\lambda+\mu(a\times n_\lambda)&=0,\qquad n_\lambda^Ta=0,\label{eq:EL}\\
+\mathcal E_\lambda&=\mathcal Q(\omega)\times n_\lambda
+ -(M_c\omega)\times n_1\nonumber\\
+&\quad+\pi\times\omega-D\pi.\nonumber
+\end{align}
+Indeed, the momentum equations give
+\[
+\lambda^T(D^2p-g_0)
+=D(\lambda^TRM_c\omega)+\mathcal L_\lambda+\mu\lambda^TRa .
+\]
+Use $\delta R=R\widehat\xi$, so $\eta=R\xi$,
+$\delta\omega=D\xi+\omega\times\xi$, and
+$\delta n_\lambda=n_\lambda\times\xi$. Vary the identity and collect
+the total derivative
+$D(\pi^T\xi)$ to obtain
+\begin{align*}
+I_\lambda&=\lambda^T\delta Dp-\lambda_1^T\delta p
+ -\lambda^T\delta(RM_c\omega)-\pi^T\xi,\\
+DI_\lambda&=(\lambda^Tb)\,\delta\mu+
+ [\mathcal E_\lambda+\mu(a\times n_\lambda)]^T\xi .
+\end{align*}
+By $Z=Dp-RM_c\omega$, $I_\lambda$ and $I$ from
+\eqref{eq:invariant} differ by a row acting on $\eta$. Their derivatives
+have no $D\eta$ term, so the row is zero. Under \eqref{eq:EL},
+$I_\lambda$ is conserved while its initial value can vary with
+$\delta Dp(t_0)$. The vanishing-order obstruction excludes a chart.
+
+Equation \eqref{eq:EL} is the stationarity equation on
+$\mathrm{SO}(3)$ for the density $\mathcal L_\lambda+\mu\lambda^TRa$.
+The multiplier enforcing the moving constraint $\lambda^TRa=0$
+is the effective thrust. The angular motion determines $\tau$, and
+\eqref{eq:plant} gives the reference translation for arbitrary
+initial position and velocity.

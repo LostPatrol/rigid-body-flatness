@@ -1,0 +1,62 @@
+\section{Auxiliary identities for flat-chart completion}
+\label{supp:completion}
+This section concerns the construction in Section~3.3 of the main paper.
+It records the operator identities and observation recursion used by
+the reconstruction and output-recovery maps.
+
+\subsection*{Differential right inverse}
+For the reduced equation $DX=\mathsf A X+\mathsf B u+d$, products of
+operators are compositions, with coefficient matrices acting by multiplication.
+The product rule and the recurrence $C_{j+1}=\mathsf A C_j-DC_j$ imply
+\[
+ (DI-\mathsf A)\circ C_j=C_j D-C_{j+1}.
+\]
+Writing $\mathscr L=[DI-\mathsf A,-\mathsf B]$ and using the definition of
+$U_j$, one obtains
+\begin{align*}
+ \mathscr L U_0&=\mathsf B=C_0,\\
+ \mathscr L U_{j+1}&=(\mathscr L U_j)D-(DI-\mathsf A)\circ C_j=C_{j+1}.
+\end{align*}
+For an invertible selected minor $\mathcal C_I$, $\mathscr L U_I=\mathcal C_I$,
+so $\mathscr L(U_I\circ\mathcal C_I^{-1})=I$ without integrating the
+inhomogeneous term.
+The order of composition is important when the retained signals vary.
+
+\subsection*{Projected-chain identities}
+For the homogeneous chain let $l=K+1$, $M=[C_K,\ldots,C_0]$,
+$P=\col(M,W)$, and $\mathsf F=S+\mathsf B_1 E_1$ as in the main text.
+Since $M\mathsf B_1=C_{K+1}$ and
+$MS=[0,C_K,\ldots,C_1]$, the block columns of $DM+M\mathsf F$ are
+$DC_j+C_{j+1}=\mathsf A C_j$ for $j=K,\ldots,0$. Moreover,
+$ME_l=C_0$ and $M\kappa=0$, $W\kappa=k_w$ by the definition of $\kappa$.
+These identities give both projected equations for $X=M\xi$ and $w=W\xi$.
+
+\subsection*{Observation recursion}
+For $d_w>0$, set $g_{j+1}^w=A_wg_j^w-Dg_j^w$, $g_0^w=k_w$ and
+$G_w=[g_0^w,\ldots,g_{d_w-1}^w]$. The coefficient of $D^jk_w$ in
+$g_j^w$ is $(-1)^j I$, by induction. Consequently the finite Taylor
+coefficients of $k_w$ can be chosen recursively to prescribe the columns of
+$G_w(t_0)$ independently. On the open set where $G_w$ is invertible,
+$\ell_0=e_{d_w}^TG_w^{-1}$ and $\ell_{i+1}=D\ell_i+\ell_i A_w$ satisfy
+\[
+ \ell_{i+1}g_j^w=D(\ell_i g_j^w)+\ell_i g_{j+1}^w,
+ \qquad
+ \ell_i g_j^w=\begin{cases}0&i+j<d_w-1,\\1&i+j=d_w-1.\end{cases}
+\]
+The second identity follows inductively from the first throughout the
+open coefficient domain. If
+$O_w=\col(\ell_0,\ldots,\ell_{d_w-1})$, $O_wG_w$ has zeros above the
+anti-diagonal and ones on it. Thus $O_w$ is invertible.
+Differentiating $\chi=\ell_0 w$ in the projected equation for $w$ gives
+$D^i\chi=\ell_i w+\rho_i$ for $i<d_w$, because $\ell_i k_w=0$ for
+$i<d_w-1$. At the next derivative $\ell_{d_w-1}k_w=1$ gives $z_c$ with
+unit coefficient. The known inhomogeneous terms obey
+$\rho_{i+1}=D\rho_i+\ell_i d_w^*$, $\rho_0=0$.
+In particular,
+$D^{d_w}\chi=\ell_{d_w}w+\rho_{d_w}+z_c$.
+
+\subsection*{Inverse identities}
+The two projected residuals uniquely determine the chain residual because
+$P$ is invertible. Solving the observation equations therefore recovers
+the same $w,z_c$ in either direction; the differential shift is reversed at the
+recovered $\chi$. For $d_w=0$, carry $z_c=\chi$ directly.

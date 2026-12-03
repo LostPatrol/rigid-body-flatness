@@ -1,0 +1,145 @@
+\section{Rotor realizations, reconstruction and force margins}
+\label{supp:rotors}
+This section specifies the three examples in Section~7 of the main paper.
+All layouts use $m=1.2$ kg, $a=e_3$ and $g_0=-ga$ with
+$g=9.81$ m/s$^2$. Given a unit rotor direction $d_i^{\rm r}$
+and moment column $B_i$, the lever arm and reaction length
+$r_i=d_i^{\rm r}\times B_i+\ell_i d_i^{\rm r}$ and
+$\kappa_i=(d_i^{\rm r})^TB_i$ realize the moment
+$B_i=r_i\times d_i^{\rm r}+\kappa_i d_i^{\rm r}$ for any $\ell_i$.
+
+The allocation follows from $H=\col(a^TA,B)$ and $AH^{-1}=[a,C]$.
+
+\subsection{Intrinsic singularity with positive rotor forces}
+Take $J=10^{-3}\operatorname{diag}(9.2,9.2,17.4)$ kg\,m$^2$
+and $C=\alpha P_a$ with $\alpha=4$ m$^{-1}$. For radial directions
+$e_i^{\rm r}=e_1,e_2,-e_1,-e_2$, the columns are
+\begin{align*}
+d_i^{\rm r}&=0.28e_i^{\rm r}+0.96a,\qquad \ell_i=0,\\
+B_i&=\left(0.07e_i^{\rm r}+0.02(-1)^{i-1}a\right)\,\mathrm{m}.
+\end{align*}
+The allocation is nonsingular and yields $AH^{-1}=[a,\alpha P_a]$;
+the equal-force vector fixes the oriented axis.
+
+For $\Omega=10$ rad/s, let $\gamma=J_{33}/m$,
+$h_0=g/(\gamma\alpha\Omega)$ and $\rho=1+h_0s$. Consider
+\begin{equation}\label{supp:singular-witness}
+R=\exp(s\Omega\widehat a),\quad b=a,\quad
+\mu=g/\rho,\quad \tau=0 .
+\end{equation}
+Starting from $p=Dp=0$ at $s=0$, the translation is
+$p=(g/h_0^2)(\rho\log\rho-\rho+1)a-(gs^2/2)a$.
+Here $T=(\alpha J_{11}/m)P_a$, $L=E=-\gamma\alpha\Omega\widehat a$
+and $K_v=-\mu\widehat a$. For $\lambda=\rho e_1$ both
+coefficients of the variational obstruction in the main paper vanish identically, since
+$\lambda^Ta=0$ and $\mu\lambda=\gamma\alpha\Omega\lambda_1$.
+The exact variational obstruction proves intrinsic singularity.
+On $|s|\le0.02$ s the four forces $m\mu/(4\cdot0.96)$ satisfy
+$2.2<u_i<4.7$ N, strictly within the $0$--$6$ N limits.
+
+\subsection{Persistence under design perturbations}
+Keep the same force columns and inertia. Rotate the transverse part
+of each moment column to give
+$B_i=-0.07(a\times e_i^{\rm r})+0.02(-1)^{i-1}a$ in metres.
+The construction above with $\ell_i=0$ realizes these columns.
+The allocation remains nonsingular, with
+$C=\chi\widehat a$, $\chi=4$ m$^{-1}$.
+More generally take $J=J_\perp P_a+J_\parallel aa^T$ with
+$0<J_\parallel<2J_\perp$, $\gamma=J_\parallel/m$ and $\chi\ne0$.
+For $\Omega_0\ne0$ and $\mu_*>0$ put
+\begin{align}
+h&=\mu_*/(\gamma\chi\Omega_0),\qquad w_s=1+h^2s^2,\nonumber\\
+\Omega&=\Omega_0/\sqrt{w_s},\qquad
+\omega=\Omega a,\qquad \mu=\mu_*/w_s^{3/2} .
+\label{supp:skew-spin}
+\end{align}
+With $R(0)=I$ the axis is constant and the torque is
+$J_\parallel D\Omega\,a$. The force variation has coefficients
+$T=(\chi J_\perp/m)\widehat a$, $L=\gamma\chi\Omega P_a$,
+$K_v=-\mu\widehat a-\gamma\chi D\Omega\, P_a$.
+For $\lambda=e_1+hs e_2$, $h_\mu=0$ and
+\[
+h_\eta=\mu\widehat a\lambda-\gamma\chi D(\Omega\lambda)=0,
+\]
+since $D(\Omega\lambda)=\Omega_0 h(e_2-hs e_1)/w_s^{3/2}$.
+The torque vanishes at $t_0$. Any open actuator set containing
+$H^{-1}\col(m\mu_*,0)$ therefore admits a local segment of this
+singular motion. In the displayed layout the individual forces are
+\[
+u_i=\frac{m\mu}{4(0.96)}+
+(-1)^{i-1}\frac{J_\parallel D\Omega}{4(0.02)} .
+\]
+The input at $t_0$ lies strictly inside $(0,6)$ N for
+$0<\mu_*<19.2$ m/s$^2$. In particular, $\mu_*=g$ and $\Omega_0=10$ rad/s give a force at $t_0$ of about $3.1$ N per rotor. A sufficient bound on a time interval is given below.
+
+The singularity persists on an open set of physical designs.
+In a smoothly adapted frame with $e_3=a$, take the compatible
+initial data $\lambda_0=e_1$, $\lambda_1=he_2$, $R(0)=I$ and
+$\omega(0)=\Omega_0a$ in the constrained ODE for the nondegenerate case of the main paper.
+At the nominal coupling $P_a\mathcal Q(u+za)=\gamma\chi zu$
+for $u\perp a$, so $\det K_{e_1}=-(\gamma\chi)^2\ne0$.
+The constrained ODE and multiplier depend analytically on the
+effective parameters and $h$. Since \eqref{supp:skew-spin} gives
+$\partial_h\mu(0)=\gamma\chi\Omega_0\ne0$, the implicit function
+theorem selects $h$ to retain $\mu_*$. The allocation ranks and
+strict force margins at $t_0$ persist by continuity in the rotor
+geometry, $m$ and $J$. Continuous dependence then gives a common
+short interval of strict rotor feasibility on a smaller open
+neighborhood. The local unboundedness result of the main paper gives nearby flat
+flat motions with arbitrarily large minimum inverse order within the same limits.
+
+\paragraph{A sufficient force bound on a time interval.}
+Let
+$h=\mu_*/(\gamma\chi\Omega_0)$ and $s_m>0$. The formulas for $\mu$ and
+$\Omega$ give, throughout $|s|\le s_m$,
+\[
+ \frac{\mu_*}{(1+h^2s_m^2)^{3/2}}\le\mu(s)\le\mu_*,\qquad
+ |D\Omega(s)|\le |\Omega_0|h^2s_m.
+\]
+With $U(s_m)=J_\parallel|\Omega_0|h^2s_m/[4(0.02)]$, the nominal layout
+therefore satisfies the interval bounds
+\[
+ \frac{m\mu_*}{4(0.96)(1+h^2s_m^2)^{3/2}}-U(s_m)
+ \le u_i(s)\le \frac{m\mu_*}{4(0.96)}+U(s_m).
+\]
+For $\mu_*=g$ and $\Omega_0=10\,\mathrm{rad/s}$, these bounds give
+$1.1\,\mathrm{N}<u_i(s)<5.0\,\mathrm{N}$ for every rotor throughout
+$|s|\le 3\,\mathrm{ms}$.
+If the input at $t_0$ lies strictly within the force limits, these bounds
+remain strict for sufficiently small $s_m$.
+
+\subsection{Reconstruction in the planar family}
+Let $J=10^{-3}\operatorname{diag}(12,20,8)$ kg\,m$^2$ and
+$\beta=-0.1$ m. For $(\sigma,\zeta)\in\{-1,1\}^2$ in
+lexicographic order, take
+\begin{align*}
+d_{\sigma\zeta}^{\rm r}&=(3\sigma,4\zeta,12)^T/13,\\
+B_{\sigma\zeta}
+ &=(-4\zeta/130,\ 3\sigma/78,\ 0.02\sigma\zeta+0.01\sigma)^T\,\mathrm{m}.
+\end{align*}
+Choose $\ell_i=-e_2^T(d_i^{\rm r}\times B_i)/(e_2^Td_i^{\rm r})$
+to put each rotor in the mass plane. The allocation is nonsingular
+with the same oriented axis $a$ and $M_c=\beta\widehat a$;
+the inertia and coupling satisfy the planar-family conditions of the main paper.
+
+Use the following outputs in SI units on $|s|\le0.25$ s:
+\[
+q=(0.07s^4,-0.045s^4+0.02s^5,0.02s^4)^T,\qquad \psi=0.2s^3 .
+\]
+Use $\zeta_0=e_1$ and the implicit branches through $R(0)=I$.
+Solve for $d_2$ on the branch
+through $e_2$, and express $(d_1,b)$ in the oriented plane basis
+$(d_2\times F_q/\|F_q\|,F_q/\|F_q\|)$. Select the scalar attitude root
+through $\theta=0$ and differentiate it implicitly to obtain torque;
+recover the original rotor forces using $H^{-1}\col(m\mu,\tau)$.
+Across the four rotors and 201 sample times on $|s|\le0.25$ s, the
+smallest and largest reconstructed forces are approximately $3.135$ N
+and $3.261$ N, respectively.
+
+\subsection{Reproduction files}
+In the reproducibility package, \path{positive_intrinsic.csv} contains
+the rotor forces for the singular reference, and \path{boundary_chart.csv}
+contains those for the planar reconstruction. The file \path{results.json} records the
+model parameters and reconstruction residuals. The package README gives the
+commands to regenerate these data and the allocation schematic in Fig.~1,
+and to verify the interval bound in Section~S5.2.

@@ -1,0 +1,150 @@
+% Model, local chart conventions, and the three principal results.
+\section{Model and main results}
+\label{sec:model}
+Let $p\in\mathbb R^3$ be center-of-mass position, $R\in\mathrm{SO}(3)$
+the body-to-inertial attitude, $\omega$ body angular velocity, $m>0$
+mass, and $J=J^T\succ0$ the inertia tensor. The hat map is $\widehat x y=x\times
+y$. The fixed allocation maps the four signed rotor forces
+$u_{\rm rot}$ to body force $Au_{\rm rot}$ and moment $Bu_{\rm rot}$.
+Assume $\rank B=3$ and $\rank\col(A,B)=4$.
+Choose an oriented $v_0\in\ker B\setminus\{0\}$ and put
+$a=Av_0/\|Av_0\|$ and $H=\col(a^TA,B)$. Then $H$ is invertible and
+$AH^{-1}=[a,C]$ with $a^TC=0$. With constant gravity $g_0$, the
+torque $\tau$ and the effective thrust per unit mass $\mu$ give
+\begin{align}
+D^2p&=g_0+b\mu+RC\tau/m,\qquad b=Ra,\label{eq:plant}\\
+DR&=R\widehat\omega,\qquad \tau=JD\omega+\omega\times J\omega,\nonumber\\
+u_{\rm rot}&=H^{-1}\col(m\mu,\tau).\label{eq:angular}
+\end{align}
+Here $D$ denotes total time differentiation. The signed scalar $\mu$
+is the force component along $a$ per unit mass, and $C$ describes the
+transverse force induced by torque. The case $C=0$ is parallel thrust. Individual rotor limits are imposed through \eqref{eq:angular}.
+Figure~\ref{fig:allocations} illustrates how the rotor mounting positions
+and thrust directions enter the fixed allocation.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/fixed_allocations.pdf}
+\caption{Fixed rotor allocations. (a) Parallel thrust with $C=0$.
+(b) Multidirectional thrust with distinct angles $\alpha_i$ measured
+from $e_3$. (c) A general allocation showing lever arm $r_i$,
+unit thrust direction $d_i^{\mathrm r}$, and reaction moment
+$\kappa_i u_i d_i^{\mathrm r}$ for signed rotor force $u_i$.
+The shaded plane is a reference for the mount positions.}
+\label{fig:allocations}
+\end{figure*}
+
+Set $P_a=I-aa^T$ and $M_c=CJ/m$. The structural classification uses the physical
+realizability condition for the inertia tensor,
+\begin{equation}\label{eq:phys}
+S_J=\tfrac12\operatorname{tr}(J)I-J\succeq0 .
+\end{equation}
+A motion jet records the state and all input Taylor data at $t_0$.
+A \emph{local flat chart} is a pair of mutually inverse smooth
+finite differential maps between the plant and four free outputs
+\citep[Sec.~2]{Kaminski2018}. The maps preserve physical time and
+may use it explicitly. Each uses finitely many jet coordinates on
+an open cylinder around its reference jet. At an
+\emph{intrinsic singularity} no such chart exists.
+
+\Needspace{6\baselineskip}
+For the pointwise result, write $s=t-t_0$ and let $\nu(h)$
+denote the order of the formal Taylor series of $h$ in $s$,
+with $\nu(h)=\infty$ for the zero series. For a prescribed $R$,
+translation in $X=\col(p,Dp)$ has drift matrix
+$A_0=\bigl[\begin{smallmatrix}0&I_3\\0&0\end{smallmatrix}\bigr]$.
+Following the time-varying controllability recurrence
+\citep{Silverman1967}, define the thrust-axis columns by
+\begin{equation}\label{eq:columns}
+c_0=\col(0,b),\qquad c_{j+1}=A_0c_j-Dc_j .
+\end{equation}
+The formal axis rank $r$ is the dimension of the span of all $c_j(t_0)$.
+
+\begin{thm}[Parallel-thrust flat locus]\label{thm:parallel}\hfill\break
+For $C=0$, a jet admits a local flat chart if and only if its
+twelve-state variational system has full formal controllability rank.
+Both properties hold precisely when
+\begin{equation}\label{eq:flat-locus}
+r=6\quad\text{or}\quad \nu(\mu)<\infty.
+\end{equation}
+\end{thm}
+
+In particular, zero thrust at the reference time need not be an
+intrinsic singularity: a finite vanishing order suffices for a local
+chart. Full axis rank also permits a zero thrust Taylor series.
+
+We next ask which designs guarantee flatness at every jet with a
+prescribed nonzero thrust.
+
+\begin{thm}[Signed-thrust guarantee]\label{thm:positive}\hfill\break
+Assume \eqref{eq:phys} and fix $\mu_*\ne0$. Every jet with
+$\mu(t_0)=\mu_*$ admits a local flat chart if and only if
+$\rank A=1$ or the following conditions hold.
+\begin{align}
+&\rank S_J=2,\quad a\in\operatorname{im}S_J,\quad
+a^TJa\le\frac{2J_-J_+}{J_-+J_+},\nonumber\\
+& M_c=\beta\widehat a,\qquad \beta\mu_*<0 .
+\label{eq:geometric}
+\end{align}
+Here $J_-\le J_+$ are the principal moments in the mass plane
+$\operatorname{im}S_J$. If the test fails, there is a local analytic
+intrinsically singular motion with $\mu(t_0)=\mu_*$. For $S_J\succ0$, this guarantee holds for either nonzero thrust sign
+precisely when the force directions are collinear. For any inertia satisfying \eqref{eq:phys}, only $\rank A=1$ guarantees
+flatness for both positive and negative thrust.
+\end{thm}
+
+The guarantee is pointwise: each jet may use a different local chart.
+Failure of the structural test yields singular jets, while other jets
+of the same design can remain flat.
+
+
+The \emph{inverse differentiation order} of a chart is the highest
+output derivative order required to recover $(p,Dp,R,\omega,u_{\rm rot})$
+on its open inverse domain, in physical time. It includes the original
+rotor inputs and is measured on that domain, even if a highest-order
+coefficient vanishes at the reference jet. On the flat locus
+$\mathcal F$, let $q_{\min}(j)$ be the minimum inverse order over all
+local flat charts at $j$. This reconstruction index differs from
+input-prolongation indices, which count derivatives appended to the
+controls \citep{LevinePure2025,Prolong2025}.
+
+\Needspace{3\baselineskip}
+\begin{thm}[Optimal inverse orders]\label{cor:order}\hfill\break
+Under \eqref{eq:phys}, fix $\mu_*\ne0$. The supremum of $q_{\min}$
+over the flat jets with $\mu(t_0)=\mu_*$ is
+\begin{equation}\label{eq:order-class}
+\mathcal Q_*(\mu_*)=
+\begin{cases}
+4 & \rank A=1,\\
+5 & \text{\eqref{eq:geometric} holds},\\
++\infty & \text{otherwise}.
+\end{cases}
+\end{equation}
+More generally, at any jet where the formal variational rank is deficient,
+every open jet neighborhood contains flat jets with the same thrust
+at the reference time and arbitrarily large $q_{\min}$. This local assertion also
+holds at zero thrust and requires only $J\succ0$.
+\end{thm}
+
+
+The value $+\infty$ in \eqref{eq:order-class} means that no finite
+uniform bound exists over the indicated flat jets. Each such jet
+still has a finite-order inverse. Table~\ref{tab:results} summarizes
+the distinct scopes of the three results.
+
+\begin{table}[t]
+\caption{Scope of the main results.}
+\label{tab:results}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\columnwidth}>{\raggedright\arraybackslash}p{.61\columnwidth}>{\raggedright\arraybackslash}p{.12\columnwidth}@{}}
+\toprule
+Question & Result & Proof \\
+\midrule
+Motion & Complete pointwise criterion for parallel thrust, including zero thrust & Sec.~\ref{sec:parallel} \\[3pt]
+Design & Guarantees for every jet at prescribed nonzero thrust: collinear and planar families & Sec.~\ref{sec:positive} \\[3pt]
+Order & Sharp uniform bounds $4$ and $5$; no finite bound otherwise. Local unboundedness near rank loss & Sec.~\ref{sec:inverse-order} \\
+\bottomrule
+\end{tabular}
+\end{table}

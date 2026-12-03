@@ -1,0 +1,212 @@
+\section{Degenerate tangent Hessians}
+\label{supp:deg}
+Use the notation of Section~5.2 of the main paper and Section~S2 above.
+This section gives the reductions and multiplier calculations for the
+two degenerate cases of the tangent Hessian.
+
+\subsection*{Case II: the transverse form and slope construction}
+The tangential Hessian has zero $aa$ entry because $\mathcal Q(a)=0$.
+Its off-diagonal entry must therefore vanish for every horizontal $n$.
+A two-dimensional linear map whose quadratic form vanishes is skew, so
+\[
+ P\mathcal Q(w)=\mathcal Q_\perp(u)+kzH_a u
+\]
+for a scalar $k$. For $k\ne0$, take constant inertial $\lambda$
+with $n_\lambda\perp a$ and $\omega=z(s)a$. Then
+$Dn_\lambda=-zt_{n_\lambda}$ and $\pi=-kz t_{n_\lambda}$.
+In the Euler equation the quadratic terms cancel, leaving
+$\mathcal E_\lambda=k(Dz)t_{n_\lambda}$. Hence $\mu=-kDz$,
+and a suitable slope of $z$ gives $\mu_*$.
+
+\subsection*{Case II: equality in the inertia bound}
+When $\mathcal Q(a)=0$ and the mixed transverse term $kzH_a u$ vanishes,
+$D_w(P\mathcal Q)(a)=0$. Differentiating the transverse identity gives
+$ML_0=H_aM$ for
+$L_0=D_wf_E(a)(I+aa^T)^{-1}$. A nonzero real invariant subspace of the
+horizontal quarter-turn $H_a$ must be the full horizontal plane. Hence
+$M$ has rank two, $\ker M$ is $L_0$-invariant and the induced map on
+$\mathbb R^3/\ker M$ is similar to $H_a|_{a^\perp}$. Its eigenvalues
+$\pm i$ are therefore eigenvalues of $L_0$. Complex Schur triangularization
+implies $\|L_0\|_F^2\ge2$.
+
+In an oriented principal basis, write
+$f_E(w)_i=k_i w_jw_k$ for cyclic $i,j,k$,
+$k_i=(J_k-J_j)/J_i$. The squared norm of row $i$ of $D_w f_E(a)$ is
+$k_i^2(1-a_i^2)$. Since $\|(I+aa^T)^{-1}\|_2=1$,
+\[
+ 2\le\|L_0\|_F^2\le\sum_i k_i^2(1-a_i^2)\le2.
+\]
+For $S_J\succ0$, $|k_i|<1$, which is impossible. For $\rank S_J=2$, the largest principal moment is the sum of the other two
+(positive) moments. With it labeled $J_3$, $k_1=1$, $k_2=-1$ and
+$|k_3|<1$. Equality of the last bound forces $a_3^2=1$. Orient the principal
+basis with $a=e_3$. Then $D_w f_E(a)=-H_a$ and $L_0=-H_a$.
+The intertwining equation yields $H_aMa=0$; since $Ma$ is horizontal,
+$Ma=0$. On $a^\perp$, $A_cH_a+H_aA_c=0$. With
+$H_a|_{a^\perp}=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]$,
+this equation is equivalent to $A_{22}=-A_{11}$ and $A_{21}=A_{12}$.
+Moreover $Mf_E=-zMH_a u=zH_aMw$, so $P\mathcal Q=0$ by the transverse
+identity of Section~5.2. For constant $n=R^T\lambda$ and $w=xn$,
+$\pi=0$ and $\mu=x^2t_n^TA_c n$; a nonzero symmetric traceless $A_c$ has
+both signs of $t_n^TA_c n$. This completes the case $\rank S_J=2$.
+
+\subsection*{Case III: the perfect-square reduction}
+Set $d=\mathcal Q(a)\ne0$; then $d\perp a$ by
+\eqref{eq:quadproj} of the main paper. The coefficients in
+$n^T\mathcal Q(xn+za)=A_nx^2+B_nxz+D_nz^2$ have degrees three,
+two and one in the horizontal vector $n$, with $D_n=n^Td$.
+Degeneracy gives $4A_nD_n=B_n^2$. Since $D_n$ is a nonzero
+linear polynomial, $D_n\mid B_n$. Hence $B_n=2D_n\ell^Tn$
+and $A_n=D_n(\ell^Tn)^2$ for a horizontal $\ell$, giving
+\[
+ n^T\mathcal Q(xn+za)=D_n(z+x\ell^Tn)^2.
+\]
+
+\subsection*{Case III: motion on the tangent null direction}
+Let $\ell_n=\ell^T n$ and
+$v_n=n-\ell_n a$. The perfect-square identity for $n^T\mathcal Q(xn+za)$
+implies $\mathcal H_n v_n=\rho_n t_n$. Differentiating
+$n^T\mathcal Q(v_n)=0$ along the horizontal unit circle gives
+\[
+ t_n^T\mathcal Q(v_n)+(\mathcal H_n v_n)^T(t_n-(\ell^Tt_n)a)=0,
+ \qquad t_n^T\mathcal Q(v_n)=-\rho_n.
+\]
+For a constant inertial adjoint, take $w=x(s)v_n$ so
+$Dn=x\ell_n t_n$, $Dt_n=-x\ell_n n$. This is the attitude-induced
+body-vector equation $Dn=-w\times n$ and preserves $n^T a=0$.
+In the Euler expression the terms are
+\begin{align*}
+ \mathcal Q(w)\times n&=x^2[(a^T\mathcal Q(v_n))t_n+\rho_n a],\\
+ \pi\times w&=-x^2\rho_n a-x^2\ell_n\rho_n n,\\
+ D\pi&=(\rho_n Dx+xD\rho_n)t_n-x^2\ell_n\rho_n n.
+\end{align*}
+The tangent components vanish. The normal equation is
+\[
+ \mu=\rho_n Dx+xD\rho_n-x^2a^T\mathcal Q(v_n).
+\]
+Here $D\rho_n$ depends on $n$ and $x$ through $Dn$, not on $Dx$.
+Thus if $\rho_n\ne0$ at the reference time, choosing $Dx(0)$ sets $\mu_*$.
+Choose analytic $x(s)$ with this slope and solve the analytic equations
+for $n$ and $R$ to obtain the local motion.
+If $\rho_n=0$ for all $n$, $\pi$ vanishes identically along this ansatz,
+and the normal equation reduces to
+$\mu=x^2 t_n^T(A_c-c\ell^T)n$, using
+$a^T\mathcal Q(w)=-a^T(w\times Mw)$. These calculations justify the
+initial alternatives before Cases~III(a)--(c).
+
+\subsection*{Case III: the transverse representation}
+Suppose $\mathcal H_n v_n=0$ for all $n$. This gives the transverse representation
+\[
+ P\mathcal Q(w)=dL^2+kLH_a u,\qquad L=z+\ell^Tu,
+\]
+for some scalar $k$. By \eqref{eq:perfectsquare}, the difference between $P\mathcal Q(w)$ and $dL^2$ is a homogeneous quadratic orthogonal to $u$. Indeed, if the difference has horizontal components $U_1,U_2$,
+then $u_1U_1+u_2U_2=0$. Coprimality of $u_1,u_2$ gives
+$(U_1,U_2)=H_a u(kL+b_0^Tu)$ with a linear factor.
+At $v_n$, where $u=n$ and $L=0$, differentiating its $n$-projection
+with respect to $w$ gives $-(b_0^Tn)t_n$; the Hessian condition
+$\mathcal H_n v_n=0$ therefore forces $b_0=0$.
+Taking the Laplacian of \eqref{eq:quadproj} yields
+$2(1+\|\ell\|^2)d+2kH_a\ell+2H_ac=0$, so
+\[
+ d=-H_a(c+k\ell)/(1+\|\ell\|^2).
+\]
+
+\subsection*{Case III(a): $\ell=0$}
+Now $d=-H_a c$, $D_n=n^Td=t_n^Tc$, $G_n=n^Tc$ and
+$P\mathcal Q(w)=d z^2+kzH_a u$.
+For $w=xn+za$, $Dn=-zt_n$, $Dt_n=zn$ and $DD_n=zG_n$.
+The vector $\pi=2D_nz a-kzt_n$ and the transverse identity give
+\begin{align*}
+ a^T\mathcal Q(w)&=-x^2t_n^TA_c n-xzD_n,\\
+ t_n^T\mathcal Q(w)&=-G_n z^2+kzx,\\
+ \pi\times w&=-kz^2 n+2D_nzx\,t_n+kzx\,a,\\
+ D\pi&=-kz^2 n-k(Dz)t_n+2(z^2G_n+D_nDz)a.
+\end{align*}
+Hence $n^T\mathcal E_\lambda=0$, and
+\[
+ a^T\mathcal E_\lambda=-2D_nDz-G_nz^2,\qquad
+ t_n^T\mathcal E_\lambda=D_nxz+kDz-x^2t_n^TA_c n.
+\]
+At $D_n\ne0$, solve the tangent equation for $Dz$ and substitute it into
+$\mu=-t_n^T\mathcal E_\lambda$ to obtain
+\[
+ \mu=x^2t_n^TA_c n-D_nxz+\frac{kG_n}{2D_n}z^2.
+\]
+Since $c\ne0$, $G_n/D_n$ takes both signs as $n$ ranges over directions
+with $D_n\ne0$. This gives the required positive multiplier when $k\ne0$.
+When $k=0$, choose the sign of a sufficiently small $x$ so that the linear
+term in $x$ dominates the quadratic term, as in the main proof.
+
+\subsection*{Case III(b): affine adjoint of fixed direction}
+Take $\rho=1+hs$, $\lambda=\rho R(0)n$, $w=x_0 n/\rho$ with constant unit
+horizontal $n$. Since $R(s)n=R(0)n$, $n_\lambda=\rho n$ and $n_1=hn$.
+By linearity of $\mathcal H_v$ in $v$ and homogeneity of $\mathcal Q$,
+$\pi=x_0\mathcal H_n n-hM^Tn$ is constant. Thus
+\[
+ \frac{\mathcal E_\lambda}{\rho}
+ =\frac{[x_0^2(\mathcal Q(n)+\mathcal H_n n)
+       -hx_0(M+M^T)n]\times n}{\rho^2}.
+\]
+Let $P_n=2D_n\ell^Tt_n+\ell_n d^Tt_n$ and
+$S_n=t_n^TA_c n+n^TA_c t_n$. To calculate the tangential components of
+$\mathcal Q(n)+\mathcal H_n n$, differentiate
+$n^T\mathcal Q(n)=D_n\ell_n^2$ on the unit circle:
+\[
+ t_n^T(\mathcal Q(n)+\mathcal H_n n)=\ell_n P_n.
+\]
+Also, differentiating $n^T\mathcal Q(n+za)=D_n(z+\ell_n)^2$ at $z=0$
+gives $a^T\mathcal H_n n=2D_n\ell_n$; the longitudinal identity gives
+$a^T\mathcal Q(n)=-t_n^TA_c n$. Finally,
+$t_n^T(M+M^T)n=S_n$ and $a^T(M+M^T)n=g_n=c^Tn$.
+The $a$ equation and the $t_n$ equation are therefore
+\[
+ hS_n=x_0\ell_n P_n,\qquad
+ \mu=\frac{x_0^2(t_n^TA_c n-2D_n\ell_n)+hx_0g_n}{(1+hs)^2}
+\]
+for the nonzero $x_0$ used in the witness. All identities hold locally
+where $\rho\ne0$. The following choices of direction and slope solve the
+tangent equation and set the positive multiplier.
+
+If $A_s=\operatorname{sym} A_c$ is not scalar, $S_n=2t_n^TA_sn$ has two simple zeros modulo antipodal directions (the two eigenaxes). Suppose one has $g_n\ell_n\ne0$. If $P_n=0$, free $h$ sets the multiplier. Otherwise take $h=x_0\ell_nP_n/S_n$ near the eigenaxis: $g_n\ell_nP_n/S_n$ diverges with opposite signs on the two sides, while the remaining quadratic coefficient stays bounded. Choose the positive side and scale $x_0$ and $h$ together to obtain $\mu_*$. 
+
+If both eigenaxes have $g_n\ell_n=0$, the two nonzero vectors $c,\ell$ must be aligned with the distinct eigenaxes. Choose $n=c/\|c\|$, so $\ell_n=0$, $g_n\ne0$, $S_n=0$. Again $h$ is free. 
+
+If $A_s$ is scalar, then $S_n\equiv0$. If $c$ is not parallel to $\ell$, choose $n\perp\ell$ with $g_n\ne0$. If they are parallel, choose a nonzero extremum of $D_n\ell_n^2$ on the unit circle. This function is not identically zero and its derivative is $\ell_nP_n$. At a nonzero extremum $g_n\ne0$. Free $h$ then sets $\mu_*$ in \eqref{eq:muaffine}; the motion is analytic locally where $1+hs\ne0$.
+
+\subsection*{Case III(c): $\ell\ne0$, $c=0$}
+Choose $\ell=le_1$, $l>0$. Equation \eqref{eq:stdtrace} gives $d=-kl e_2/(1+l^2)$, $k\ne0$. If $M$ has rank one, on the plane $\ker L$ the relation $Mf_E=zH_a Mw$ equates vectors in two orthogonal lines, forcing $Mw=0$ there (first for $z\ne0$, then by continuity). Together with $Ma=0$ this would imply $M=0$. Thus $M$ has rank two and $\ker M=\mathbb R a$.
+
+Let $w=(x,y,z)^T$ and $A_c=(A_{ij})$. Insert
+$L=z+lx$, $u=(x,y)^T$, $H_au=(-y,x)^T$ into
+$Mf_E=dL^2+kLH_a u+zH_a A_c u$. Expansion gives
+\begin{equation}\label{eq:finalexpanded}
+ \begin{aligned}
+ (Mf_E)_1={}&-klxy-z[A_{21}x+(A_{22}+k)y],\\
+ (Mf_E)_2={}&\frac{kl}{1+l^2}(x^2-z^2)\\
+ &+[A_{11}+k(1-l^2)/(1+l^2)]xz+A_{12}yz.
+ \end{aligned}
+\end{equation}
+At $w=e_2$, $Mf_E(e_2)=0$, hence $f_E(e_2)=r a$ for some scalar $r$.
+If $r\ne0$, the identities $w^TJ f_E(w)=w^TJ^2 f_E(w)=0$ yield
+$J_{23}=0$ and $J_{12}J_{13}+J_{23}(J_{22}+J_{33})=0$. The axis $a$
+cannot be principal: if it were, $f_E(a)=0$ and $Ma=0$ would give $d=0$.
+Thus $J_{13}\ne0$, so $J_{12}=J_{23}=0$, making $e_2$ principal and
+contradicting $r\ne0$. It follows that $e_2$ is principal.
+
+With $J_{12}=J_{23}=0$, the components of $w\times Jw$ are
+\[
+ \begin{bmatrix}
+ y[J_{13}x+(J_{33}-J_{22})z]\\
+ (J_{11}-J_{33})xz+J_{13}(z^2-x^2)\\
+ y[(J_{22}-J_{11})x-J_{13}z]
+ \end{bmatrix}.
+\]
+Multiplication by $J^{-1}$ preserves the $e_2$ line and the $e_1,e_3$ plane.
+The coefficient of $x^2$ in $Mf_E$ is a multiple of $Me_2$ and that of
+$xy$ a multiple of $Me_1$, since $Me_3=0$. In the expansion above these
+coefficients are respectively $kl e_2/(1+l^2)$ and $-kl e_1$, both nonzero.
+This makes $A_c$ diagonal. The nonpositivity of $t_n^TA_c n$ for every $n$
+then forces its diagonal entries equal by testing both signs of $n_x n_y$.
+Finally, for $n=(n_x,n_y,0)^T$ the expression $P_n$ in the preceding
+subsection becomes $kl^2(2n_y^2-n_x^2)/(1+l^2)$. Choosing
+$n_x^2=2/3$, $n_y^2=1/3$ and $h=0$ gives the tangent equation and
+$\mu=2kl^2 n_xn_yx_0^2/(1+l^2)$, permitting either sign by choice of direction.

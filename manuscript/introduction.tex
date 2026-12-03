@@ -1,0 +1,76 @@
+% Motivation, related work, and the three levels of the main results.
+\section{Introduction}
+Differential flatness parametrizes system trajectories by independent
+outputs and finitely many of their derivatives
+\citep{Fliess1995,Fliess1999}. For a parallel-rotor quadrotor, position
+and a local heading coordinate determine the state and inputs at
+nonzero thrust \citep{Mellinger2011}. This reconstruction supports
+trajectory planning and agile tracking
+\citep{Wang2022,Freire2023,Sun2022,Time2026}, and provides output-space
+formulations of input constraints and optimal control
+\citep{Set2022,DoSaturated2025,Beaver2024}.
+
+The failure of a chosen parametrization raises a separate question:
+does another local flat chart exist? The distinction between apparent
+and intrinsic singularities is formulated in terms of local charts
+by \citet[Sec.~2]{Kaminski2018}; see also
+\citet{MartinMurrayRouchon2003} on singular motion planning.
+For quadrotors, moving-frame constructions address attitude
+parametrization and discuss the zero-thrust case
+\citep[Sec.~2.1]{KonzRudolph2013}. Chartwise feedback linearization
+also provides global attitude coverage with a dynamic extension that
+preserves positive thrust \citep{ChangEun2017}. Bidirectional flight
+has been treated using hybrid thrust modes
+\citep[Sec.~IV-C]{Mao2023} and signed-thrust predictive control
+\citep{BiMPC2022}. Here we ask which zero-thrust motion jets of the
+smooth rigid-body model admit any local flat chart.
+
+A second question concerns the force--moment coupling induced by a
+fixed rotor geometry \citep{Allocation2022,Scaling2026}. Tilted
+propellers can make moment-producing inputs contribute to translation
+\citep{TiltTrack2024}. \citet{Mu2019} develop trajectory generation
+for such configurations; in the rank-three force-allocation case,
+attitude reconstruction uses a second-order ODE with initial
+conditions \citep[Sec.~III-B.1, Eq.~(9)]{Mu2019}. We seek a structural
+classification of fixed four-input allocations for which every jet
+on a prescribed nonzero thrust side admits a reconstruction by finite
+differentiation. 
+
+Geometric output construction for free-flying systems
+\citep{Welde2023} and symmetry-based dynamic feedback linearization
+\citep{ClellandSymmetry2024} provide related structural approaches.
+Finite-order equivalence is studied by \citet{ClellandHu2023}, while
+flat outputs may depend on input derivatives
+\citep{Gstottner2023,Gstottner2024}. Our constructions retain the
+thrust axis or height as freely assignable signals. A local rotation
+angle about the thrust axis provides the additional scalar observation
+needed to obtain a finite differential inverse when controllability
+rank is attained only after several differentiations.
+
+For necessity, a nontrivial input-independent variational invariant
+excludes every local flat chart
+\citep[Sec.~2.3]{Kaminski2018}. \citet[Secs.~4--5]{KaminskiAircraft2024}
+study flat singularities of an aerodynamic aircraft using Jacobi
+bounds and block elimination. For fixed wrench allocation, we
+construct a constrained rotational action whose multiplier is the
+effective thrust. Its stationary motions provide singular references,
+and vanishing orders of the variational coefficients give lower bounds
+on the output derivative order needed for reconstruction.
+
+The paper gives three complementary results.
+\begin{enumerate}
+\item For parallel thrust, we characterize the entire flat locus by
+the formal controllability rank of the variational system. The
+criterion includes zero-thrust jets and distinguishes failure of a
+particular parametrization from intrinsic singularity.
+\item Under the physical inertia condition, we classify the fixed
+allocations and inertia tensors that guarantee flatness at every jet
+with a prescribed nonzero thrust. Outside the identified families,
+we construct an analytic intrinsically singular motion at that thrust.
+\item Minimizing over all local flat charts, we establish sharp uniform
+bounds of four and five on the minimum inverse order in the two
+guaranteed cases, and no finite uniform bound otherwise. Near every jet with deficient formal
+variational rank, flat jets of arbitrarily large minimum inverse order
+retain the reference thrust and admit smoothly convergent motions.
+\end{enumerate}
+

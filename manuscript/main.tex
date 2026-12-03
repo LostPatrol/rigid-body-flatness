@@ -1,0 +1,73 @@
+% Automatica v13 manuscript based on the round9 revision.
+\documentclass[twocolumn]{autart}
+\usepackage{amsmath,amssymb,mathrsfs,graphicx,booktabs,needspace,flushend,url,xr,array}
+\usepackage[round,authoryear]{natbib}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\ord}{ord}
+\externaldocument{supplementary}
+
+\begin{document}
+\begin{frontmatter}
+\runtitle{Intrinsic flatness singularities of aerial rigid bodies}
+\date{3 December 2026}
+\title{Intrinsic Flatness Singularities of\\Four-Input Aerial Rigid Bodies}
+% Author and affiliation information is subject to author confirmation.
+\begin{keyword}
+Differential flatness, intrinsic singularity, aerial rigid body,
+time-varying controllability, inverse differentiation order.
+\end{keyword}
+\begin{abstract}
+Flatness-based reconstruction of aerial rigid bodies can fail because
+of the chosen outputs or an intrinsic singularity. For four-input rigid
+bodies with fixed force--moment allocation, we characterize the
+parallel-thrust flat locus and classify designs that guarantee flatness
+at every jet with a prescribed nonzero thrust. For parallel thrust,
+intrinsic singularities occur exactly when the thrust vanishes to all
+orders and the thrust-axis controllability rank is deficient. For
+physically realizable inertia tensors, the guarantee holds precisely
+for collinear force directions or a planar mass distribution satisfying
+explicit axis-angle and signed skew-coupling conditions. The sharp
+uniform bounds on the minimum state-and-input reconstruction order are
+four and five, respectively; otherwise, no finite uniform bound exists
+over flat jets at the prescribed thrust. A constrained rotational
+action yields analytic singular motions whenever the structural test
+fails. Every jet with deficient formal variational rank is approached
+by flat jets whose minimum reconstruction orders grow without bound,
+with fixed reference thrust and smooth convergence of the corresponding
+motions to the reference motion. Rotor realizations exhibit singular
+motions that remain
+locally within actuator limits and persist under small design
+perturbations, and illustrate planar reconstruction.
+\end{abstract}
+\end{frontmatter}
+
+\input{introduction}
+\input{model_results}
+\input{variation}
+\input{completion}
+\input{parallel}
+\input{positive}
+\input{inverse_order}
+\input{examples}
+
+\section{Conclusion}
+For parallel thrust, formal variational rank gives a complete pointwise
+flatness criterion, including at zero thrust. Under the physical inertia condition, the classification
+identifies collinear and planar families that guarantee flatness at every
+jet with prescribed nonzero thrust, with sharp uniform inverse-order bounds
+of four and five. Outside the guaranteed cases, no finite uniform bound
+exists over the flat jets at that thrust.
+
+Near a jet with deficient formal variational rank, flat motions can
+converge smoothly while their minimum inverse orders grow without bound.
+Strict actuator margins can be retained in this approximation, and the
+rotor examples show persistence of feasible singular motions under small
+design perturbations. A pointwise criterion for general coupled
+allocations remains open.
+
+\bibliographystyle{apalike}
+{\interlinepenalty=10000
+\bibliography{refs}\par}
+\flushcolsend
+\end{document}
